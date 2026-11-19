@@ -1,0 +1,136 @@
+-- Comunidade de Aprendizagem website — database setup for Supabase.
+-- Run once: Supabase dashboard → SQL Editor → New query → paste all → Run.
+-- Safe to run again (it skips what already exists).
+--
+-- One role for now: Admin = any member. A person becomes a member only when
+-- they are INVITED (Authentication → Users → Invite user). Self sign-ups never
+-- get edit rights, even if public sign-up is accidentally left on.
+
+-- 1. Members --------------------------------------------------------------
+create table if not exists public.members (
+  user_id  uuid primary key references auth.users (id) on delete cascade,
+  email    text not null,
+  added_at timestamptz not null default now()
+);
+alter table public.members enable row level security;
+
+create or replace function public.is_member()
+returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select exists (select 1 from public.members m where m.user_id = auth.uid());
+$$;
+
+drop policy if exists "members can see members" on public.members;
+create policy "members can see members" on public.members
+  for select to authenticated using (public.is_member());
+
+-- Invited users become members automatically.
+create or replace function public.add_invited_member()
+returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  if new.invited_at is not null then
+    insert into public.members (user_id, email) values (new.id, new.email)
+    on conflict (user_id) do nothing;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_invited on auth.users;
+create trigger on_auth_user_invited
+  after insert on auth.users
+  for each row execute function public.add_invited_member();
+
+-- 2. Events and diary stories --------------------------------------------
+create table if not exists public.posts (
+  id          uuid primary key default gen_random_uuid(),
+  kind        text not null default 'event' check (kind in ('event', 'story')),
+  status      text not null default 'draft' check (status in ('draft', 'published')),
+  starts_on   date,
+  ends_on     date,
+  place       text check (place in ('quinta', 'beira', 'other')),
+  place_other text,
+  signup_url  text,
+  funding     text not null default 'none' check (funding in ('none', 'enraizar', 'ces')),
+  image_url   text,
+  -- Texts per language: {"pt": {"title","summary","body","audience","price","image_alt"}, "en": {...}, "es": {...}}
+  i18n        jsonb not null default '{}'::jsonb,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  updated_by  text,
+  constraint ends_after_start check (ends_on is null or starts_on is null or ends_on >= starts_on),
+  constraint has_pt_title check (coalesce(i18n -> 'pt' ->> 'title', '') <> '')
+);
+alter table public.posts enable row level security;
+
+create or replace function public.touch_post()
+returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+begin
+  new.updated_at := now();
+  new.updated_by := coalesce(auth.jwt() ->> 'email', new.updated_by);
+  return new;
+end;
+$$;
+
+drop trigger if exists posts_touch on public.posts;
+create trigger posts_touch before insert or update on public.posts
+  for each row execute function public.touch_post();
+
+drop policy if exists "anyone reads published posts" on public.posts;
+create policy "anyone reads published posts" on public.posts
+  for select to anon, authenticated using (status = 'published');
+
+drop policy if exists "members read all posts" on public.posts;
+create policy "members read all posts" on public.posts
+  for select to authenticated using (public.is_member());
+
+drop policy if exists "members write posts" on public.posts;
+create policy "members write posts" on public.posts
+  for all to authenticated using (public.is_member()) with check (public.is_member());
+
+-- 3. Site settings (top notice) ------------------------------------------
+create table if not exists public.settings (
+  key        text primary key,
+  value      jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.settings enable row level security;
+
+drop policy if exists "anyone reads settings" on public.settings;
+create policy "anyone reads settings" on public.settings
+  for select to anon, authenticated using (true);
+
+drop policy if exists "members write settings" on public.settings;
+create policy "members write settings" on public.settings
+  for all to authenticated using (public.is_member()) with check (public.is_member());
+
+insert into public.settings (key, value)
+values ('notice', '{"active": false, "link": "", "text": {"pt": "", "en": "", "es": ""}}')
+on conflict (key) do nothing;
+
+-- 4. Images ----------------------------------------------------------------
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('images', 'images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do nothing;
+
+drop policy if exists "members upload images" on storage.objects;
+create policy "members upload images" on storage.objects
+  for insert to authenticated with check (bucket_id = 'images' and public.is_member());
+
+drop policy if exists "members change images" on storage.objects;
+create policy "members change images" on storage.objects
+  for update to authenticated using (bucket_id = 'images' and public.is_member());
+
+drop policy if exists "members delete images" on storage.objects;
+create policy "members delete images" on storage.objects
+  for delete to authenticated using (bucket_id = 'images' and public.is_member());
+
+-- 5. If someone was added before this script ran, make them a member by hand:
+-- insert into public.members (user_id, email)
+--   select id, email from auth.users where email = 'name@example.com'
+--   on conflict do nothing;

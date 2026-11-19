@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda e diário — Comunidade de Aprendizagem</title>
+<link rel="icon" href="/img/favicon.png">
+<script type="module" src="/src/agenda.js"></script>
+</head>
+<body>
+<div id="site-header"></div>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <span class="sheet-label" data-i18n="agenda.label">O que vem e o que aconteceu</span>
+    <h1 data-i18n="agenda.title">Agenda e diário</h1>
+  </div>
+  <div class="stack">
+    <section>
+      <h2 class="subhead" data-i18n="agenda.upcoming">Próximos</h2>
+      <div id="upcoming" class="cards-3"><p class="empty" data-i18n="loading">A carregar…</p></div>
+    </section>
+    <section>
+      <h2 class="subhead" data-i18n="agenda.diary">Do diário</h2>
+      <div id="diary" class="cards-3"></div>
+    </section>
+  </div>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>

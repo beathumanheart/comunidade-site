@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidade de Aprendizagem — Marvão</title>
+<meta name="description" content="Um lugar seguro para aprender, ser e crescer: crianças dos 3 aos 12 anos, na natureza e em comunidade, na Serra de São Mamede, em Marvão.">
+<link rel="icon" href="/img/favicon.png">
+<script>
+  // Invite and password-reset links from Supabase arrive here: hand them to the sign-in page.
+  if (/(^|&|#)(access_token|type=invite|type=recovery|error_description)=?/.test(window.location.hash)) {
+    window.location.replace('entrar.html' + window.location.hash);
+  }
+</script>
+<script type="module" src="/src/home.js"></script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="hero-art" src="/img/mark.png" width="200" height="194" data-i18n-alt="hero.art" alt="Ilustração: um cogumelo e uma libelinha">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Aprendizagem · famílias · Marvão</span>
+      <h1 data-i18n="hero.title">Aprender na floresta, em comunidade</h1>
+      <p class="lead" data-i18n="hero.lead">Um lugar seguro para aprender, ser e crescer.</p>
+      <p class="body" data-i18n="hero.body"></p>
+      <div class="btn-row">
+        <a class="btn btn-peach" href="#agenda" data-track="hero_agenda" data-i18n="hero.cta1">Ver a agenda</a>
+        <a class="btn btn-outline" href="#envolve" data-track="hero_involve" data-i18n="hero.cta2">Como participar</a>
+      </div>
+    </div>
+    <svg class="arc" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q600 170 1200 0 L1200 120 L0 120z" fill="#FBF8F3"/><path d="M0 0 Q600 170 1200 0" fill="none" stroke="#C6A76B" stroke-width="1.5" stroke-dasharray="6 7" vector-effect="non-scaling-stroke"/></svg>
+  </section>
+
+  <section class="wrap section" aria-label="Fotografias">
+    <div class="sheet-grid">
+      <figure class="frame"><figcaption class="sheet-label" data-i18n="sheet.forest">O bosque</figcaption><div class="frame-box bg-mint"><img src="/img/mark.png" alt=""></div></figure>
+      <figure class="frame"><figcaption class="sheet-label" data-i18n="sheet.hands">Mãos e materiais</figcaption><div class="frame-box bg-peach"><img src="/img/mark.png" alt=""></div></figure>
+      <figure class="frame"><figcaption class="sheet-label" data-i18n="sheet.shelters">Os abrigos</figcaption><div class="frame-box bg-sand"><img src="/img/mark.png" alt=""></div></figure>
+    </div>
+    <p class="note" data-i18n="photos.note"></p>
+  </section>
+
+  <section class="wrap section" data-i18n-aria="facts.label" aria-label="Em resumo">
+    <div class="facts">
+      <div><div class="display" data-i18n="facts.ages">3 – 12 anos</div><div class="muted" data-i18n="facts.ages.sub"></div></div>
+      <div><div class="display" data-i18n="facts.community">Em comunidade</div><div class="muted" data-i18n="facts.community.sub"></div></div>
+      <div><div class="display" data-i18n="facts.place">Serra de São Mamede</div><div class="muted" data-i18n="facts.place.sub"></div></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="comunidade">
+    <div class="section-head">
+      <span class="sheet-label" data-i18n="why.label">O que nos guia</span>
+      <h2 class="h-section" data-i18n="why.title">Porque existimos</h2>
+      <p class="lead" data-i18n="why.intro"></p>
+    </div>
+    <div class="cards-3">
+      <article class="card">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#356560" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 60V30"/><path d="M32 34C32 20 22 10 8 10c0 14 10 24 24 24z"/><path d="M32 42c0-12 9-20 22-20 0 12-9 20-22 20z"/></svg>
+        <h3 data-i18n="why.1.t"></h3><p data-i18n="why.1.b"></p>
+      </article>
+      <article class="card">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#9A4B36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 32c0-12 10-20 22-20s22 8 22 20z"/><path d="M26 32v18c0 4 3 6 6 6s6-2 6-6V32"/><circle cx="22" cy="24" r="2.5"/><circle cx="38" cy="20" r="2"/><circle cx="44" cy="27" r="2"/></svg>
+        <h3 data-i18n="why.2.t"></h3><p data-i18n="why.2.b"></p>
+      </article>
+      <article class="card">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#3D3866" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="22" stroke-dasharray="4 5"/><circle cx="32" cy="12" r="4"/><circle cx="52" cy="32" r="4"/><circle cx="32" cy="52" r="4"/><circle cx="12" cy="32" r="4"/></svg>
+        <h3 data-i18n="why.3.t"></h3><p data-i18n="why.3.b"></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <span class="sheet-label" data-i18n="day.label">O dia a dia</span>
+      <h2 class="h-section" data-i18n="day.title">Um dia no bosque</h2>
+    </div>
+    <ol class="lineup">
+      <li><svg width="64" height="64" viewBox="0 0 70 70" fill="none" stroke="#3D3866" stroke-width="1.6" aria-hidden="true"><circle cx="35" cy="35" r="24" stroke-dasharray="3 5"/><circle cx="35" cy="35" r="6" fill="#C6A76B" stroke="none"/></svg><span class="num">01</span><b data-i18n="day.1"></b><span class="sub" data-i18n="day.1.sub"></span></li>
+      <li><svg width="64" height="64" viewBox="0 0 70 70" fill="none" stroke="#3D3866" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 60c14-4 20-20 30-24s18 2 28-6" stroke-dasharray="4 5"/><path d="M50 18l6-10 6 10z" fill="#356560" stroke="none"/></svg><span class="num">02</span><b data-i18n="day.2"></b><span class="sub" data-i18n="day.2.sub"></span></li>
+      <li><svg width="64" height="64" viewBox="0 0 70 70" fill="none" stroke="#3D3866" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 62V30M56 62V30M10 30h50"/><path d="M26 30v18h18V30"/><path d="M20 62h30"/></svg><span class="num">03</span><b data-i18n="day.3"></b><span class="sub" data-i18n="day.3.sub"></span></li>
+      <li><svg width="64" height="64" viewBox="0 0 70 70" fill="none" stroke="#3D3866" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M35 8L10 62h50z"/><path d="M30 62l5-14 5 14"/><path d="M28 8l7 8 7-8"/></svg><span class="num">04</span><b data-i18n="day.4"></b><span class="sub" data-i18n="day.4.sub"></span></li>
+      <li><svg width="64" height="64" viewBox="0 0 70 70" fill="none" stroke="#3D3866" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 58c-6-14 4-30 17-30s23 16 17 30z"/><circle cx="28" cy="44" r="3" fill="#9A4B36" stroke="none"/><circle cx="40" cy="40" r="3" fill="#3D3866" stroke="none"/><circle cx="44" cy="50" r="3" fill="#C6A76B" stroke="none"/></svg><span class="num">05</span><b data-i18n="day.5"></b><span class="sub" data-i18n="day.5.sub"></span></li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="familias">
+    <div class="families">
+      <div class="section-head" style="margin:0">
+        <h2 class="h-section" data-i18n="families.title">Para famílias</h2>
+        <p class="lead" data-i18n="families.body"></p>
+      </div>
+      <div><a class="btn btn-peach" id="families-mail" href="#" data-track="email_families" data-i18n="families.cta">Escrever-nos</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="agenda">
+    <div class="wrap band-inner">
+      <div class="split-head">
+        <div class="section-head" style="margin:0">
+          <span class="sheet-label" data-i18n="agenda.label">O que vem e o que aconteceu</span>
+          <h2 class="h-section" style="font-size: clamp(52px, 7vw, 72px)" data-i18n="agenda.title">Agenda e diário</h2>
+        </div>
+        <a href="agenda.html" style="font-weight:700" data-track="agenda_all"><span data-i18n="agenda.all">Ver tudo</span> <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <h3 class="subhead" data-i18n="agenda.upcoming">Próximos</h3>
+        <div id="upcoming" class="cards-3"><p class="empty" data-i18n="loading">A carregar…</p></div>
+      </div>
+      <div>
+        <h3 class="subhead" data-i18n="agenda.diary">Do diário</h3>
+        <div id="diary" class="cards-3"></div>
+      </div>
+    </div>
+    <svg class="arc-up" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 Q600 -40 1200 90z" fill="#FBF8F3"/><path d="M0 90 Q600 -40 1200 90" fill="none" stroke="#C6A76B" stroke-width="1.5" stroke-dasharray="6 7" vector-effect="non-scaling-stroke"/></svg>
+  </section>
+
+  <section class="wrap section" id="envolve" style="padding-top: 40px">
+    <div class="section-head">
+      <span class="sheet-label" data-i18n="involve.label">Participar · visitar · voluntariado</span>
+      <h2 class="h-section" data-i18n="involve.title">Envolve-te</h2>
+      <p class="lead" data-i18n="involve.intro"></p>
+    </div>
+    <div class="doors">
+      <a class="door door-mint" id="door-partners" href="#" data-track="door_partners"><h3 data-i18n="involve.partners.t"></h3><span data-i18n="involve.partners.b"></span><span class="go"><span data-i18n="involve.partners.cta"></span> <span aria-hidden="true">→</span></span></a>
+      <a class="door door-line" id="door-local" href="#" data-track="door_volunteer"><h3 data-i18n="involve.local.t"></h3><span data-i18n="involve.local.b"></span><span class="go"><span data-i18n="involve.local.cta"></span> <span aria-hidden="true">→</span></span></a>
+      <a class="door door-line" id="door-ces" href="#" data-track="door_ces"><h3 data-i18n="involve.ces.t"></h3><span data-i18n="involve.ces.b"></span><span class="funding-line" id="ces-funding"></span><span class="go"><span data-i18n="involve.ces.cta"></span> <span aria-hidden="true">→</span></span></a>
+      <a class="door door-peach" id="apoiar" href="#" data-track="door_support"><h3 data-i18n="involve.support.t"></h3><span data-i18n="involve.support.b"></span><span class="go"><span data-i18n="involve.support.cta"></span> <span aria-hidden="true">→</span></span></a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="where">
+      <div class="section-head" style="margin:0">
+        <span class="sheet-label" data-i18n="where.label">Os lugares</span>
+        <h2 class="h-section" data-i18n="where.title">Onde estamos</h2>
+        <div class="place"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9A4B36" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Quinta das Avelãs</b><div class="muted">Portagem, Marvão</div><a id="map-quinta" href="#" data-track="map_quinta" data-i18n="where.map">Ver no mapa</a></div></div>
+        <div class="place"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3D3866" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>Estação da Beirã</b><div class="muted">Beirã, Marvão</div><a id="map-beira" href="#" data-track="map_beira" data-i18n="where.map">Ver no mapa</a></div></div>
+      </div>
+      <figure class="frame"><div class="frame-box bg-sand" style="height: 320px"><img src="/img/mark.png" alt=""></div><figcaption class="muted" style="font-size:15px">Serra de São Mamede · Marvão</figcaption></figure>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+</body>
+</html>

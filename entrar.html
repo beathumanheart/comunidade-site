@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrar — Comunidade de Aprendizagem</title>
+<link rel="icon" href="/img/favicon.png">
+<script>
+  // Read the invite / password-reset link type before Supabase tidies the URL.
+  window.__authType = new URLSearchParams(window.location.hash.slice(1)).get('type');
+</script>
+<script type="module" src="/src/login.js"></script>
+</head>
+<body class="auth-page">
+<main id="main" class="auth-wrap">
+  <a class="auth-brand" href="./">
+    <img src="/img/mark.png" width="130" height="126" alt="">
+    <span class="display" data-i18n="brand.name">Comunidade de Aprendizagem</span>
+  </a>
+  <div class="auth-card" id="auth-card">
+    <span class="sheet-label" data-i18n="login.label">Área de membros</span>
+    <p class="empty" data-i18n="loading">A carregar…</p>
+  </div>
+  <p class="auth-foot"><a href="./" data-i18n="login.back">Voltar ao site</a> · <span id="lang-slot"></span></p>
+</main>
+</body>
+</html>
