@@ -3,7 +3,7 @@
 The public website of the Comunidade de Aprendizagem in Marvão (name is coming),
 built from the design agreed by the external comms team.
 
-- **Public site:** homepage, *Agenda e diário*, event and story pages, privacy page — in Portuguese, English and Spanish.
+- **Public site:** homepage, *Conhecer o projeto* (questions families ask), *O dia a dia*, *Envolve-te*, *Agenda e diário*, event and story pages, privacy page — in Portuguese, English and Spanish.
 - **Members' area** (`/membros/`): sign in with email + password; create, edit and publish events and diary stories, the top notice and images. **One role: Admin.**
 - **Hosting:** GitHub Pages, published automatically on every push to `main`.
 - **Accounts and content:** [Supabase](https://supabase.com) (EU region).
@@ -64,6 +64,7 @@ no analytics, and visits are never linked to members.
 | Add an event or a diary story | Members' area → *Agenda e diário* → *+ Novo evento* / *+ Nova história* |
 | Announce something at the top of every page | Members' area → *Aviso do topo* (switch it off afterwards) |
 | Change a fixed text on the site (mission, cards, footer) | [`src/i18n.js`](src/i18n.js) — change it in PT, EN and ES |
+| Change the texts of *Conhecer o projeto*, *O dia a dia* or *Envolve-te* | [`src/content/pages.js`](src/content/pages.js) — PT, EN and ES side by side |
 | Change contact emails, social links, places, funding wording | [`src/config.js`](src/config.js) |
 | Add the official funding logos | Put the files in `public/funding/` and set `FUNDING.*.image` in `src/config.js` |
 | Replace "Name is coming" | `brand.sub` in `src/i18n.js` |
@@ -101,13 +102,16 @@ npm run build          # output in dist/
 Plain HTML pages + small JavaScript modules, built with Vite. No framework.
 
 ```
-index.html, agenda.html, evento.html, privacidade.html, entrar.html, membros/index.html
+index.html, conhecer.html, dia-a-dia.html, envolve-te.html, agenda.html, evento.html,
+privacidade.html, entrar.html, membros/index.html
 src/
   config.js     settings (keys come from env / GitHub variables)
   i18n.js       all interface text in PT / EN / ES, date formatting
   layout.js     header, top notice, footer
   posts.js      loading events and stories, status, sample content
   cards.js      event and diary cards
+  page.js       renders the text pages
+  content/pages.js  texts of Conhecer / O dia a dia / Envolve-te (PT/EN/ES)
   analytics.js  PostHog EU, cookieless
   admin.js      members' area
   login.js      sign-in, invite and password reset

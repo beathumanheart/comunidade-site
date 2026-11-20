@@ -85,11 +85,23 @@ const T = {
   'day.5.sub': { pt: 'Arte, horta, materiais naturais', en: 'Art, garden, natural materials', es: 'Arte, huerto, materiales naturales' },
 
   'families.title': { pt: 'Para famílias', en: 'For families', es: 'Para familias' },
-  'families.body': {
-    pt: 'O projeto acolhe crianças dos 3 aos 12 anos. Para o conhecer, combinar uma visita ou saber como funciona hoje, escreve-nos — respondemos com o que é atual.',
-    en: 'The project welcomes children aged 3 to 12. To get to know it, arrange a visit or ask how it works today, write to us — we will reply with what is current.',
-    es: 'El proyecto acoge a niños y niñas de 3 a 12 años. Para conocerlo, concertar una visita o saber cómo funciona hoy, escríbenos: te responderemos con lo actual.',
+  'families.know.t': { pt: 'Conhecer o projeto', en: 'Get to know us', es: 'Conócenos' },
+  'families.know.b': { pt: 'As perguntas que as famílias nos fazem mais vezes.', en: 'The questions families ask us most.', es: 'Las preguntas que más nos hacen las familias.' },
+  'families.know.all': { pt: 'Ver todas as perguntas', en: 'See all questions', es: 'Ver todas las preguntas' },
+  'families.write.t': { pt: 'Escreve-nos', en: 'Write to us', es: 'Escríbenos' },
+  'families.write.b': {
+    pt: 'O projeto acolhe crianças dos 3 aos 12 anos. Para combinar uma visita ou saber como funciona hoje — dias e horários incluídos —, escreve-nos: respondemos com o que é atual.',
+    en: 'The project welcomes children aged 3 to 12. To arrange a visit or ask how it works today — days and times included — write to us: we will reply with what is current.',
+    es: 'El proyecto acoge a niños y niñas de 3 a 12 años. Para concertar una visita o saber cómo funciona hoy —días y horarios incluidos—, escríbenos: te responderemos con lo actual.',
   },
+  'day.more': { pt: 'Ler mais sobre o dia a dia', en: 'More about a day with us', es: 'Más sobre el día a día' },
+  'why.more': { pt: 'Como aprendemos', en: 'How children learn here', es: 'Cómo aprendemos' },
+  'page.toc': { pt: 'Nesta página', en: 'On this page', es: 'En esta página' },
+  'page.moreQuestions': { pt: 'Mais perguntas: Conhecer o projeto', en: 'More questions: Get to know us', es: 'Más preguntas: Conócenos' },
+  'page.writeQuestion': { pt: 'Ficou alguma pergunta? Respondemos com gosto.', en: 'Any other question? We are happy to answer.', es: '¿Te queda alguna pregunta? Te respondemos con gusto.' },
+  'page.writeInvolve': { pt: 'Conta-nos como gostarias de participar.', en: 'Tell us how you would like to take part.', es: 'Cuéntanos cómo te gustaría participar.' },
+  'footer.know': { pt: 'Conhecer o projeto', en: 'Get to know us', es: 'Conócenos' },
+  'footer.daily': { pt: 'O dia a dia', en: 'A day with us', es: 'El día a día' },
   'families.cta': { pt: 'Escrever-nos', en: 'Write to us', es: 'Escríbenos' },
 
   'agenda.label': { pt: 'O que vem e o que aconteceu', en: "What's coming and what happened", es: 'Lo que viene y lo que pasó' },

@@ -17,8 +17,6 @@ export const SOCIAL = {
   youtube: 'https://www.youtube.com/@bosqueescolaavelas8450',
 };
 
-export const CES_INFO_URL = 'https://descalcas.blogspot.com/p/ces-corpo-europeu-de-solidariedade.html';
-
 // Mandatory funding acknowledgements, added automatically to an event or story
 // when its "funded project" field is set. Wording from the comms handbook
 // (funded-projects/). Put the official logo files in public/funding/ and set

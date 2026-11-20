@@ -289,3 +289,34 @@ fieldset.editor-card legend, .checklist legend { font-family: var(--label); font
 .checklist legend { float: left; width: 100%; font-family: var(--display); font-weight: 700; font-size: 32px; padding: 0; margin-bottom: 4px; }
 .hint { font-size: 14px; color: var(--muted); }
 .editor-thumb { max-width: 260px; border-radius: 14px; }
+
+/* Families: get to know + write to us */
+.families-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch; }
+.families-grid .know, .families-grid .write { border-radius: 28px; padding: 30px; display: flex; flex-direction: column; gap: 14px; }
+.families-grid .know { background: var(--white); grid-column: span 2; }
+@media (max-width: 760px) { .families-grid .know { grid-column: auto; } }
+.families-grid .write { background: var(--band); }
+.families-grid .write .btn { align-self: flex-start; margin-top: auto; }
+.families-grid .display { font-size: 40px; }
+.question-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.question-list li { border-top: 1px dashed var(--line); }
+.question-list li:last-child { border-bottom: 1px dashed var(--line); }
+.question-list a { display: block; padding: 12px 0; text-decoration: none; font-size: 20px; }
+.question-list a::after { content: ' →'; color: var(--muted); }
+.question-list a:hover { text-decoration: underline; }
+.go { font-weight: 700; }
+
+/* Text pages: Conhecer, O dia a dia, Envolve-te */
+.text-page { max-width: 820px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 34px; }
+.text-page .page-head { padding-bottom: 0; }
+.toc { background: var(--white); border-radius: 22px; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; }
+.toc ol { margin: 0; padding-left: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 24px; }
+.text-section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 20px; border-top: 1.5px dashed var(--line); padding-top: 26px; }
+.text-section h2 { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 5vw, 46px); line-height: 1; }
+.text-section h3 { font-size: 21px; margin-top: 6px; }
+.text-section p, .text-section li { color: var(--body); }
+.text-section ul, .text-section ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+.link-list { list-style: none; padding-left: 0 !important; }
+.next-link { font-weight: 700; }
+.write-us { background: var(--band); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.write-us h2 { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; }

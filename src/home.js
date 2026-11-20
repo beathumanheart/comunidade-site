@@ -2,10 +2,11 @@ import './styles.css';
 import { mountLayout } from './layout.js';
 import { initAnalytics } from './analytics.js';
 import { lang } from './i18n.js';
-import { h } from './dom.js';
+import { h, url } from './dom.js';
+import { PAGES } from './content/pages.js';
 import { loadPublic } from './posts.js';
 import { eventCard, storyCard, emptyUpcoming, emptyDiary, TINTS } from './cards.js';
-import { CONTACT_EMAIL, CES_INFO_URL, FUNDING, PLACES } from './config.js';
+import { CONTACT_EMAIL, FUNDING, PLACES } from './config.js';
 
 mountLayout();
 initAnalytics();
@@ -13,9 +14,9 @@ initAnalytics();
 const mail = (subject) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 document.getElementById('families-mail').href = mail('Conhecer o projeto');
 document.getElementById('door-partners').href = mail('Projetos semelhantes e parcerias');
-document.getElementById('door-local').href = mail('Voluntariado local');
-document.getElementById('apoiar').href = mail('Apoiar o projeto');
-document.getElementById('door-ces').href = CES_INFO_URL;
+document.getElementById('door-local').href = url('envolve-te.html#voluntariado');
+document.getElementById('apoiar').href = url('envolve-te.html#apoiar');
+document.getElementById('door-ces').href = url('envolve-te.html#ces');
 document.getElementById('map-quinta').href = PLACES.quinta.map;
 document.getElementById('map-beira').href = PLACES.beira.map;
 
@@ -26,6 +27,16 @@ function paintCesFunding() {
     f.image ? h('img', { src: `${import.meta.env.BASE_URL}${f.image}`, alt: '' }) : null,
     h('span', {}, f.text[lang()] || f.text.pt),
   ].filter(Boolean));
+}
+
+// The first questions of "Conhecer o projeto", linked to their answers.
+const KNOW = ['como-aprendemos', 'chuva', 'seguranca', 'jogo-livre', 'onde'];
+function paintKnow() {
+  const page = PAGES.conhecer[lang()] || PAGES.conhecer.pt;
+  document.getElementById('know-list').replaceChildren(...KNOW.map((id) => {
+    const s = page.sections.find((x) => x.id === id);
+    return h('li', {}, h('a', { href: url(`conhecer.html#${id}`), 'data-track': `know_${id}` }, s.title));
+  }));
 }
 
 let data = null;
@@ -39,6 +50,7 @@ function paintPosts() {
 
 async function start() {
   paintCesFunding();
+  paintKnow();
   try {
     data = await loadPublic();
   } catch (e) {
@@ -47,5 +59,5 @@ async function start() {
   paintPosts();
 }
 
-document.addEventListener('langchange', () => { paintCesFunding(); paintPosts(); });
+document.addEventListener('langchange', () => { paintCesFunding(); paintKnow(); paintPosts(); });
 start();
