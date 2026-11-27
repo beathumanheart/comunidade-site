@@ -309,7 +309,7 @@ export const PAGES = {
         { id: 'rotina', title: 'The routine', blocks: [
           { type: 'p', text: 'The day includes moments such as:' },
           { type: 'ol', items: ['Welcome song and talking circle', 'A walk around the farm', 'Free play', 'A story', 'A guided activity'] },
-          { type: 'p', parts: ['We follow the school calendar of the Marvão school cluster, adapted to our needs. For current days and times, write to ', MAIL, '.'] },
+          { type: 'p', parts: ['We follow the same school-year calendar as the public schools in Marvão, adapted to our needs. For current days and times, write to ', MAIL, '.'] },
         ] },
         { id: 'quem', title: 'Who is with the children', blocks: [
           { type: 'p', text: 'Children are always with adults who have taken part in training in nature education, first aid and non-violent communication, among others. The project also relies on people from the community, regular volunteers and the active participation of families.' },
