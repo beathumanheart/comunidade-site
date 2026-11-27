@@ -68,7 +68,7 @@ export const PAGES = {
         ] },
         { id: 'seguranca', title: 'As crianças estão seguras?', blocks: [
           { type: 'p', text: 'A segurança está sempre presente. Seguimos regras de segurança que adultos e crianças cumprem durante o tempo que passam no bosque.' },
-          { type: 'p', text: 'Os adultos que acompanham as crianças levam sempre um estojo de primeiros socorros e têm formação específica. Temos também um seguro de acidentes pessoais que cobre crianças e adultos durante as atividades.' },
+          { type: 'p', text: 'Os adultos que acompanham as crianças levam um estojo de primeiros socorros e têm formação específica. Temos também um seguro de acidentes pessoais que cobre crianças e adultos durante as atividades.' },
         ] },
         { id: 'escola', title: 'E a passagem para a escola?', blocks: [
           { type: 'p', text: 'A nossa forma de acompanhar ensina as crianças a confiar em si próprias, a ser autónomas e a respeitar a sua motivação para aprender. Isto prepara-as para qualquer tipo de escola.' },
@@ -150,7 +150,7 @@ export const PAGES = {
         ] },
         { id: 'seguranca', title: 'Are the children safe?', blocks: [
           { type: 'p', text: 'Safety is always on our minds. We follow safety rules that adults and children keep during their time in the woods.' },
-          { type: 'p', text: 'The adults with the children always carry a first-aid kit and have specific training. We also have personal accident insurance covering children and adults during activities.' },
+          { type: 'p', text: 'The adults with the children carry a first-aid kit and have specific training. We also have personal accident insurance covering children and adults during activities.' },
         ] },
         { id: 'escola', title: 'And moving on to school?', blocks: [
           { type: 'p', text: 'Our way of accompanying children teaches them to trust themselves, to be independent and to respect their own motivation to learn. That prepares them for any kind of school.' },
@@ -232,7 +232,7 @@ export const PAGES = {
         ] },
         { id: 'seguranca', title: '¿Están seguros los niños?', blocks: [
           { type: 'p', text: 'La seguridad está siempre presente. Seguimos normas de seguridad que adultos y niños cumplen durante el tiempo que pasan en el bosque.' },
-          { type: 'p', text: 'Los adultos que acompañan a los niños llevan siempre un botiquín de primeros auxilios y tienen formación específica. También tenemos un seguro de accidentes personales que cubre a niños y adultos durante las actividades.' },
+          { type: 'p', text: 'Los adultos que acompañan a los niños llevan un botiquín de primeros auxilios y tienen formación específica. También tenemos un seguro de accidentes personales que cubre a niños y adultos durante las actividades.' },
         ] },
         { id: 'escola', title: '¿Y el paso a la escuela?', blocks: [
           { type: 'p', text: 'Nuestra forma de acompañar enseña a los niños a confiar en sí mismos, a ser autónomos y a respetar su motivación para aprender. Eso los prepara para cualquier tipo de escuela.' },
