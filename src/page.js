@@ -7,6 +7,7 @@ import { t, lang } from './i18n.js';
 import { h, url } from './dom.js';
 import { PAGES } from './content/pages.js';
 import { mailChip } from './mailchip.js';
+import { fundingParts } from './funding.js';
 import { CONTACT_EMAIL, FUNDING } from './config.js';
 
 mountLayout();
@@ -25,10 +26,7 @@ function block(b) {
     case 'ol': return h('ol', {}, b.items.map((i) => h('li', {}, i)));
     case 'links': return h('ul', { class: 'link-list' }, b.items.map((i) => h('li', {}, link(i), h('span', { 'aria-hidden': 'true' }, ' ↗'))));
     case 'funding': {
-      const f = FUNDING[b.key];
-      return h('p', { class: 'funding-line' },
-        f.image ? h('img', { src: url(f.image), alt: '' }) : null,
-        h('span', {}, f.text[lang()] || f.text.pt));
+      return h('p', { class: 'funding-line' }, fundingParts(b.key));
     }
     default:
       return h('p', {}, b.parts ? b.parts.map((p) => (typeof p === 'string' ? p : link(p))) : b.text);

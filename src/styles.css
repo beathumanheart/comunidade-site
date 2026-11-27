@@ -237,7 +237,7 @@ a.notice:hover { color: var(--ink); text-decoration: underline; }
 .facts-card dt { font-family: var(--label); color: var(--muted); }
 .facts-card dd { margin: 0; }
 .funding-block { background: var(--footer); border-top: 1.5px dashed var(--line); }
-.funding-block .wrap { padding-block: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; font-size: 16px; }
+.funding-block .wrap { padding-block: 32px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: flex-start; font-size: 16px; }
 .funding-block img { max-height: 70px; width: auto; }
 .lang-note { font-size: 15px; font-style: italic; color: var(--muted); }
 
@@ -370,3 +370,11 @@ fieldset.editor-card legend, .checklist legend { font-family: var(--label); font
 .newsletter p { max-width: 60ch; }
 .newsletter .btn { background: var(--peach); }
 @media (max-width: 520px) { .newsletter { padding: 22px; } .newsletter .btn { width: 100%; } }
+
+/* EU emblem "Funded by the European Union" (src/funding.js) */
+.eu-emblem { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; background: #FFFFFF; border-radius: 6px; padding: 6px 12px 6px 6px; font-family: Arial, Helvetica, sans-serif; color: #003399; line-height: 1.15; }
+.eu-flag { width: 54px; height: 36px; display: block; flex-shrink: 0; }
+.eu-text { font-size: 14px; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+.funding-block .eu-flag { width: 72px; height: 48px; }
+.funding-block .eu-text { font-size: 17px; }
+.funding-line { flex-wrap: wrap; }

@@ -5,6 +5,7 @@ import { t, lang, formatRange } from './i18n.js';
 import { h, paragraphs, url } from './dom.js';
 import { loadOne, text, eventStatus, isTranslated, safeUrl } from './posts.js';
 import { CONTACT_EMAIL, EVENTS_EMAIL, FUNDING, PLACES } from './config.js';
+import { fundingParts } from './funding.js';
 
 mountLayout();
 initAnalytics();
@@ -56,8 +57,7 @@ function render() {
           h('div', { class: 'prose' }, paragraphs(text(post, 'body')))),
         facts)),
     fund ? h('section', { class: 'funding-block', 'aria-label': 'Financiamento' }, h('div', { class: 'wrap' },
-      fund.image ? h('img', { src: `${import.meta.env.BASE_URL}${fund.image}`, alt: '' }) : null,
-      h('span', {}, fund.text[lang()] || fund.text.pt))) : null,
+      fundingParts(post.funding))) : null,
   ].filter(Boolean));
 }
 

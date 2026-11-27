@@ -31,12 +31,12 @@ export const FUNDING = {
     },
   },
   ces: {
-    image: null, // e.g. 'funding/eu-emblem.png'
-    // TO CONFIRM with Descalças comms: "Financiado" or "Cofinanciado" (check the grant agreement).
+    image: null, // the EU emblem is drawn in code: see src/funding.js
+    // "Financiado pela União Europeia" as in the CES communication plan.
     text: {
-      pt: 'Corpo Europeu de Solidariedade, financiado pela União Europeia.',
-      en: 'European Solidarity Corps, funded by the European Union.',
-      es: 'Cuerpo Europeo de Solidaridad, financiado por la Unión Europea.',
+      pt: 'Voluntariado no âmbito do Corpo Europeu de Solidariedade.',
+      en: 'Volunteering under the European Solidarity Corps.',
+      es: 'Voluntariado en el marco del Cuerpo Europeo de Solidaridad.',
     },
   },
 };

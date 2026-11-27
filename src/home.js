@@ -1,6 +1,7 @@
 import './styles.css';
 import { mountLayout } from './layout.js';
 import { mountGalleries } from './gallery.js';
+import { fundingParts } from './funding.js';
 import { initAnalytics } from './analytics.js';
 import { lang } from './i18n.js';
 import { h, url } from './dom.js';
@@ -24,11 +25,7 @@ document.getElementById('map-beira').href = PLACES.beira.map;
 
 function paintCesFunding() {
   const box = document.getElementById('ces-funding');
-  const f = FUNDING.ces;
-  box.replaceChildren(...[
-    f.image ? h('img', { src: `${import.meta.env.BASE_URL}${f.image}`, alt: '' }) : null,
-    h('span', {}, f.text[lang()] || f.text.pt),
-  ].filter(Boolean));
+  box.replaceChildren(...fundingParts('ces'));
 }
 
 // The first questions of "Conhecer o projeto", linked to their answers.
