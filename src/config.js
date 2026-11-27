@@ -13,7 +13,7 @@ export const EVENTS_EMAIL = 'descalcas@gmail.com';
 
 export const SOCIAL = {
   instagram: 'https://www.instagram.com/bosque.das.avelas/',
-  facebook: 'https://www.facebook.com/BosqueEscolaAvelas/',
+  facebook: 'https://www.facebook.com/bosquedasavelas/',
   youtube: 'https://www.youtube.com/@bosqueescolaavelas8450',
 };
 
