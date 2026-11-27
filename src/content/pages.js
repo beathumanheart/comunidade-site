@@ -64,7 +64,7 @@ export const PAGES = {
             'Dias frios: o método cebola (várias camadas de roupa, com gorro e luvas).',
             'Dias quentes: um chapéu que proteja do sol. A quinta tem muitas sombras, por isso a exposição direta ao sol é reduzida.',
           ] },
-          { type: 'p', text: 'Há uma cabana, um tipi e vários espaços onde as crianças se podem abrigar quando é preciso, grandes zonas de sombra e água para se refrescarem.' },
+          { type: 'p', text: 'Há uma cabana, uma cúpula geodésica e vários espaços onde as crianças se podem abrigar quando é preciso, grandes zonas de sombra e água para se refrescarem.' },
         ] },
         { id: 'seguranca', title: 'As crianças estão seguras?', blocks: [
           { type: 'p', text: 'A segurança está sempre presente. Seguimos regras de segurança que adultos e crianças cumprem durante o tempo que passam no bosque.' },
@@ -146,7 +146,7 @@ export const PAGES = {
             'Cold days: the onion method (several layers, with hat and gloves).',
             'Hot days: a sun hat. The farm has plenty of shade, so direct sun is limited.',
           ] },
-          { type: 'p', text: 'There is a cabin, a tipi and several places where children can shelter when needed, large shaded areas and water to cool off.' },
+          { type: 'p', text: 'There is a cabin, a geodesic dome and several places where children can shelter when needed, large shaded areas and water to cool off.' },
         ] },
         { id: 'seguranca', title: 'Are the children safe?', blocks: [
           { type: 'p', text: 'Safety is always on our minds. We follow safety rules that adults and children keep during their time in the woods.' },
@@ -228,7 +228,7 @@ export const PAGES = {
             'Días fríos: el método cebolla, varias capas de ropa, con gorro y guantes.',
             'Días de calor: un sombrero que proteja del sol. La finca tiene mucha sombra, así que la exposición directa al sol es reducida.',
           ] },
-          { type: 'p', text: 'Hay una cabaña, un tipi y varios espacios donde los niños pueden refugiarse cuando hace falta, grandes zonas de sombra y agua para refrescarse.' },
+          { type: 'p', text: 'Hay una cabaña, una cúpula geodésica y varios espacios donde los niños pueden refugiarse cuando hace falta, grandes zonas de sombra y agua para refrescarse.' },
         ] },
         { id: 'seguranca', title: '¿Están seguros los niños?', blocks: [
           { type: 'p', text: 'La seguridad está siempre presente. Seguimos normas de seguridad que adultos y niños cumplen durante el tiempo que pasan en el bosque.' },
@@ -286,8 +286,9 @@ export const PAGES = {
           { type: 'p', text: 'As crianças estão sempre acompanhadas por adultos que participaram em várias formações em educação na natureza, primeiros socorros e comunicação não-violenta, entre outras. O projeto conta também com pessoas da comunidade, voluntariado regular e a participação ativa das famílias.' },
         ] },
         { id: 'abrigos', title: 'Abrigos e outros espaços', blocks: [
-          { type: 'p', text: 'No espaço natural há vários abrigos: uma cabana de madeira, um tipi que serve de abrigo em dias de chuva e frio, onde podemos fazer uma fogueira, e um toldo e cordas para abrigos pontuais, fáceis de montar e desmontar. Aqui, os abrigos não são só refúgio físico: são também lugar de aconchego, de segurança e de proteção dos afetos.' },
+          { type: 'p', text: 'No espaço natural há vários abrigos: uma cabana de madeira, uma cúpula geodésica de forma arredondada e várias zonas cobertas construídas com materiais naturais.' },
           { type: 'p', text: 'Há ainda casas de banho secas feitas em madeira e vários lugares de brincadeira, como os baloiços, a caixa de areia e um tanque com água da fonte, onde as crianças se refrescam nos dias quentes.' },
+          { type: 'p', text: 'Há também dois edifícios de betão, que funcionam como laboratório e cozinha.' },
         ] },
       ],
     },
@@ -314,8 +315,9 @@ export const PAGES = {
           { type: 'p', text: 'Children are always with adults who have taken part in training in nature education, first aid and non-violent communication, among others. The project also relies on people from the community, regular volunteers and the active participation of families.' },
         ] },
         { id: 'abrigos', title: 'Shelters and other spaces', blocks: [
-          { type: 'p', text: 'There are several shelters outdoors: a wooden cabin, a tipi for rainy and cold days where we can light a fire, and a tarp with ropes for quick shelters that go up and come down easily. Here shelters are not only physical refuge: they are also places of comfort, safety and care.' },
+          { type: 'p', text: 'There are several shelters outdoors: a wooden cabin, a geodesic dome with its rounded shape, and several covered areas built from natural materials.' },
           { type: 'p', text: 'There are also wooden dry toilets and several play spots, such as the swings, the sandpit and a pond with spring water where children cool off on hot days.' },
+          { type: 'p', text: 'There are also two concrete buildings, used as a lab and as the kitchen.' },
         ] },
       ],
     },
@@ -342,8 +344,9 @@ export const PAGES = {
           { type: 'p', text: 'Los niños están siempre acompañados por adultos que han participado en formaciones de educación en la naturaleza, primeros auxilios y comunicación no violenta, entre otras. El proyecto cuenta también con personas de la comunidad, voluntariado regular y la participación activa de las familias.' },
         ] },
         { id: 'abrigos', title: 'Refugios y otros espacios', blocks: [
-          { type: 'p', text: 'En el espacio natural hay varios refugios: una cabaña de madera, un tipi para los días de lluvia y frío donde podemos hacer fuego, y una lona con cuerdas para refugios puntuales, fáciles de montar y desmontar. Aquí los refugios no son solo un abrigo físico: también son lugar de calidez, seguridad y cuidado.' },
+          { type: 'p', text: 'En el espacio natural hay varios refugios: una cabaña de madera, una cúpula geodésica de forma redondeada y varias zonas cubiertas construidas con materiales naturales.' },
           { type: 'p', text: 'Hay además baños secos de madera y varios lugares de juego, como los columpios, el arenero y un estanque con agua de la fuente donde los niños se refrescan en los días de calor.' },
+          { type: 'p', text: 'También hay dos edificios de hormigón que funcionan como laboratorio y cocina.' },
         ] },
       ],
     },
