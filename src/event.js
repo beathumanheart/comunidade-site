@@ -25,7 +25,7 @@ function render() {
       h('a', { href: url('agenda.html') }, t('event.back'))));
     return;
   }
-  document.title = `${text(post, 'title')} — ${t('brand.name')}`;
+  document.title = `${text(post, 'title')} | ${t('brand.name')}`;
   const s = eventStatus(post);
   const img = safeUrl(post.image_url || '');
   const signup = safeUrl(post.signup_url || '');

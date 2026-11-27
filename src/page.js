@@ -37,7 +37,7 @@ function block(b) {
 function render() {
   const page = PAGES[key]?.[lang()] || PAGES[key]?.pt;
   if (!page) return;
-  document.title = `${page.title} — ${t('brand.name')}`;
+  document.title = `${page.title} | ${t('brand.name')}`;
   const toc = page.sections.length > 3
     ? h('nav', { class: 'toc', 'aria-label': t('page.toc') },
       h('span', { class: 'sheet-label' }, t('page.toc')),

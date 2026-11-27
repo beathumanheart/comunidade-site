@@ -34,9 +34,9 @@ export const FUNDING = {
     image: null, // e.g. 'funding/eu-emblem.png'
     // TO CONFIRM with Descalças comms: "Financiado" or "Cofinanciado" (check the grant agreement).
     text: {
-      pt: 'Corpo Europeu de Solidariedade — financiado pela União Europeia.',
-      en: 'European Solidarity Corps — funded by the European Union.',
-      es: 'Cuerpo Europeo de Solidaridad — financiado por la Unión Europea.',
+      pt: 'Corpo Europeu de Solidariedade, financiado pela União Europeia.',
+      en: 'European Solidarity Corps, funded by the European Union.',
+      es: 'Cuerpo Europeo de Solidaridad, financiado por la Unión Europea.',
     },
   },
 };

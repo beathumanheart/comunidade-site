@@ -31,9 +31,9 @@ export const PAGES = {
           ] },
         ] },
         { id: 'pedagogia-da-floresta', title: 'O que é a Pedagogia da Floresta?', blocks: [
-          { type: 'p', text: 'Seguindo os princípios da educação não formal e de um ensino baseado na observação das crianças e das suas dinâmicas — através do jogo livre e de atividades não dirigidas —, a metodologia central do projeto é a Pedagogia da Floresta. Surgiu nos anos 50, nos países escandinavos, com base na educação ao ar livre, e assenta em seis princípios:' },
+          { type: 'p', text: 'Seguindo os princípios da educação não formal e de um ensino baseado na observação das crianças e das suas dinâmicas (através do jogo livre e de atividades não dirigidas), a metodologia central do projeto é a Pedagogia da Floresta. Surgiu nos anos 50, nos países escandinavos, com base na educação ao ar livre, e assenta em seis princípios:' },
           { type: 'ol', items: [
-            'É um processo de longa duração, com sessões frequentes e regulares num contexto de natureza, bosque ou floresta — não uma visita esporádica.',
+            'É um processo de longa duração, com sessões frequentes e regulares num contexto de natureza, bosque ou floresta, não uma visita esporádica.',
             'Acontece num bosque, floresta ou local arborizado, para promover uma relação entre a criança e o mundo natural.',
             'Procura o desenvolvimento holístico de todas as pessoas envolvidas, fomentando nas crianças e jovens resiliência, confiança, independência e criatividade.',
             'Oferece às crianças e jovens a oportunidade de assumir riscos com apoio, adequados ao ambiente e às suas competências e capacidades.',
@@ -44,8 +44,8 @@ export const PAGES = {
         { id: 'jogo-livre', title: 'Em que se baseia o jogo livre?', blocks: [
           { type: 'ul', items: [
             'É um jogo acompanhado por adultos atentos.',
-            'A rotina alterna fases não estruturadas, em que as crianças têm mais autonomia e liberdade, com fases estruturadas quando o adulto o pede — por exemplo, ao comer ou ao ouvir uma história.',
-            'Nas fases não estruturadas, as crianças escolhem com quem, onde e a quê se querem dedicar. Inventam os seus próprios jogos, com as suas próprias regras: é o seu interesse que as move. Aprendem com os materiais que a natureza oferece — paus, pedras, folhas, flores.',
+            'A rotina alterna fases não estruturadas, em que as crianças têm mais autonomia e liberdade, com fases estruturadas quando o adulto o pede, por exemplo, ao comer ou ao ouvir uma história.',
+            'Nas fases não estruturadas, as crianças escolhem com quem, onde e a quê se querem dedicar. Inventam os seus próprios jogos, com as suas próprias regras: é o seu interesse que as move. Aprendem com os materiais que a natureza oferece: paus, pedras, folhas, flores.',
             'O adulto garante o bem-estar físico e emocional das crianças, com toda a atenção, mas sem interromper quando estão imersas nas suas atividades; intervém apenas em caso de conflito ou de segurança.',
           ] },
         ] },
@@ -61,7 +61,7 @@ export const PAGES = {
           { type: 'p', text: 'As atividades acontecem faça chuva ou faça sol, porque acreditamos que «não há mau tempo com um bom casaco». Na educação ao ar livre a roupa é essencial: as crianças precisam de estar vestidas de acordo com a estação.' },
           { type: 'ul', items: [
             'Dias de chuva: casaco e calças impermeáveis e botas de água.',
-            'Dias frios: o método cebola — várias camadas de roupa, com gorro e luvas.',
+            'Dias frios: o método cebola (várias camadas de roupa, com gorro e luvas).',
             'Dias quentes: um chapéu que proteja do sol. A quinta tem muitas sombras, por isso a exposição direta ao sol é reduzida.',
           ] },
           { type: 'p', text: 'Há uma cabana, um tipi e vários espaços onde as crianças se podem abrigar quando é preciso, grandes zonas de sombra e água para se refrescarem.' },
@@ -78,17 +78,17 @@ export const PAGES = {
             'O corpo inteiro aprende: saltar, trepar e correr exercitam o corpo como um todo, e o desenvolvimento do movimento é a base de outras capacidades, como a linguagem.',
             'Os sentidos desenvolvem-se juntos: cheiros, sons e texturas chegam ao mesmo tempo, e o horizonte amplo desenvolve a visão periférica, que nos ajuda a situar-nos no espaço.',
             'A sala de aula é a natureza, com materiais ilimitados para explorar. As crianças constroem as suas próprias ideias sobre o mundo à sua volta.',
-            'A fantasia e a criatividade despertam quando as crianças criam os seus próprios jogos e brinquedos — no bosque não há brinquedos fabricados.',
+            'A fantasia e a criatividade despertam quando as crianças criam os seus próprios jogos e brinquedos: no bosque não há brinquedos fabricados.',
             'A natureza apoia pelo menos três dimensões ao mesmo tempo: a cognitiva (criatividade, concentração, linguagem), a social (responsabilidade e respeito) e a física.',
             'Ar livre, sol e movimento fortalecem o corpo e as defesas, e o sol é fonte de vitamina D.',
-            'A natureza ensina que o tempo não é linear, mas feito de ciclos — dia e noite, estações, chuvas —, o que nos ajuda a relaxar, a confiar na vida e a aceitarmo-nos.',
+            'A natureza ensina que o tempo não é linear, mas feito de ciclos (dia e noite, estações, chuvas), o que nos ajuda a relaxar, a confiar na vida e a aceitarmo-nos.',
             'Depois de dias de ar puro e exercício, o sono torna-se mais profundo e traz mais energia e lucidez para o dia seguinte.',
           ] },
         ] },
         { id: 'leituras', title: 'Para ler mais', blocks: [
           { type: 'p', text: 'Parte desta informação vem dos livros «Educar en Verde», de Heike Freire, e «Bosquescuela», de Philipp Bruchner, cuja leitura recomendamos para conhecer melhor a pedagogia verde. Baseia-se também no trabalho de Tamara Chubarovsky, que relaciona linguagem e movimento.' },
           { type: 'links', items: [
-            { href: 'http://educarenverde.blogspot.com/', text: 'Heike Freire — Educar en Verde' },
+            { href: 'http://educarenverde.blogspot.com/', text: 'Heike Freire: Educar en Verde' },
             { href: 'http://bosquescuela.com/', text: 'Bosquescuela' },
             { href: 'http://www.tamarachubarovsky.com/', text: 'Tamara Chubarovsky' },
           ] },
@@ -113,9 +113,9 @@ export const PAGES = {
           ] },
         ] },
         { id: 'pedagogia-da-floresta', title: 'What is Forest School?', blocks: [
-          { type: 'p', text: 'Following the principles of non-formal education and of teaching based on observing children and their dynamics — through free play and undirected activities — the core method of the project is Forest School. It began in the 1950s in Scandinavia, built on outdoor education, and rests on six principles:' },
+          { type: 'p', text: 'Following the principles of non-formal education and of teaching based on observing children and their dynamics (through free play and undirected activities), the core method of the project is Forest School. It began in the 1950s in Scandinavia, built on outdoor education, and rests on six principles:' },
           { type: 'ol', items: [
-            'It is a long-term process of frequent, regular sessions in nature, woodland or forest — not a one-off visit.',
+            'It is a long-term process of frequent, regular sessions in nature, woodland or forest, not a one-off visit.',
             'It takes place in a woodland, forest or wooded area, to grow a relationship between the child and the natural world.',
             'It aims at the holistic development of everyone involved, fostering resilience, confidence, independence and creativity in children and young people.',
             'It offers children and young people the chance to take supported risks, suited to the environment and to their skills and abilities.',
@@ -126,8 +126,8 @@ export const PAGES = {
         { id: 'jogo-livre', title: 'What is free play based on?', blocks: [
           { type: 'ul', items: [
             'Play accompanied by attentive adults.',
-            'A routine that alternates unstructured phases, when children have more autonomy and freedom, with structured phases when the adult asks for them — for example while eating or listening to a story.',
-            'In the unstructured phases, children choose who to play with, where and what to do. They invent their own games with their own rules: their own interest moves them. They learn with what nature offers — sticks, stones, leaves, flowers.',
+            'A routine that alternates unstructured phases, when children have more autonomy and freedom, with structured phases when the adult asks for them, for example while eating or listening to a story.',
+            'In the unstructured phases, children choose who to play with, where and what to do. They invent their own games with their own rules: their own interest moves them. They learn with what nature offers: sticks, stones, leaves, flowers.',
             'The adult looks after the children’s physical and emotional well-being, fully attentive but without interrupting when they are absorbed in play, stepping in only for conflict or safety.',
           ] },
         ] },
@@ -143,7 +143,7 @@ export const PAGES = {
           { type: 'p', text: 'Activities go ahead rain or shine, because we believe “there is no bad weather with a good coat”. In outdoor education clothing is essential: children need to be dressed for the season.' },
           { type: 'ul', items: [
             'Rainy days: waterproof jacket and trousers, and wellies.',
-            'Cold days: the onion method — several layers, with hat and gloves.',
+            'Cold days: the onion method (several layers, with hat and gloves).',
             'Hot days: a sun hat. The farm has plenty of shade, so direct sun is limited.',
           ] },
           { type: 'p', text: 'There is a cabin, a tipi and several places where children can shelter when needed, large shaded areas and water to cool off.' },
@@ -160,17 +160,17 @@ export const PAGES = {
             'The whole body learns: jumping, climbing and running work the body as a whole, and movement is the base for other abilities, such as language.',
             'The senses grow together: smells, sounds and textures arrive at once, and the wide horizon develops peripheral vision, which helps us find our place in space.',
             'Nature is the classroom, with endless materials to explore. Children form their own ideas about the world around them.',
-            'Imagination and creativity wake up when children make their own games and toys — there are no shop-bought toys in the woods.',
+            'Imagination and creativity wake up when children make their own games and toys: there are no shop-bought toys in the woods.',
             'Nature supports at least three sides of growing up at once: thinking (creativity, focus, language), social life (responsibility and respect) and the body.',
             'Fresh air, sunshine and movement strengthen the body and its defences, and the sun is a source of vitamin D.',
-            'Nature teaches that time is not a straight line but made of cycles — day and night, seasons, rains — which helps us relax, trust life and accept ourselves.',
+            'Nature teaches that time is not a straight line but made of cycles (day and night, seasons, rains), which helps us relax, trust life and accept ourselves.',
             'After days of fresh air and exercise, sleep gets deeper and brings more energy and clarity for the next day.',
           ] },
         ] },
         { id: 'leituras', title: 'Further reading', blocks: [
           { type: 'p', text: 'Some of this comes from the books “Educar en Verde” by Heike Freire and “Bosquescuela” by Philipp Bruchner, which we recommend to understand green pedagogy better. It also draws on the work of Tamara Chubarovsky, who connects language and movement.' },
           { type: 'links', items: [
-            { href: 'http://educarenverde.blogspot.com/', text: 'Heike Freire — Educar en Verde' },
+            { href: 'http://educarenverde.blogspot.com/', text: 'Heike Freire: Educar en Verde' },
             { href: 'http://bosquescuela.com/', text: 'Bosquescuela' },
             { href: 'http://www.tamarachubarovsky.com/', text: 'Tamara Chubarovsky' },
           ] },
@@ -195,7 +195,7 @@ export const PAGES = {
           ] },
         ] },
         { id: 'pedagogia-da-floresta', title: '¿Qué es la Pedagogía del Bosque?', blocks: [
-          { type: 'p', text: 'Siguiendo los principios de la educación no formal y de una enseñanza basada en la observación de los niños y sus dinámicas —a través del juego libre y de actividades no dirigidas—, la metodología central del proyecto es la Pedagogía del Bosque. Nació en los años 50 en los países escandinavos, basada en la educación al aire libre, y se apoya en seis principios:' },
+          { type: 'p', text: 'Siguiendo los principios de la educación no formal y de una enseñanza basada en la observación de los niños y sus dinámicas (a través del juego libre y de actividades no dirigidas), la metodología central del proyecto es la Pedagogía del Bosque. Nació en los años 50 en los países escandinavos, basada en la educación al aire libre, y se apoya en seis principios:' },
           { type: 'ol', items: [
             'Es un proceso de larga duración, con sesiones frecuentes y regulares en la naturaleza, el bosque o el monte, no una visita esporádica.',
             'Tiene lugar en un bosque o zona arbolada, para cultivar una relación entre el niño y el mundo natural.',
@@ -245,14 +245,14 @@ export const PAGES = {
             'La fantasía y la creatividad despiertan cuando los niños crean sus propios juegos y juguetes: en el bosque no hay juguetes fabricados.',
             'La naturaleza apoya al menos tres dimensiones a la vez: la cognitiva (creatividad, concentración, lenguaje), la social (responsabilidad y respeto) y la física.',
             'El aire libre, el sol y el movimiento fortalecen el cuerpo y las defensas, y el sol es fuente de vitamina D.',
-            'La naturaleza enseña que el tiempo no es lineal sino hecho de ciclos —día y noche, estaciones, lluvias—, lo que nos ayuda a relajarnos, confiar en la vida y aceptarnos.',
+            'La naturaleza enseña que el tiempo no es lineal sino hecho de ciclos (día y noche, estaciones, lluvias), lo que nos ayuda a relajarnos, confiar en la vida y aceptarnos.',
             'Tras días de aire puro y ejercicio, el sueño es más profundo y trae más energía y lucidez para el día siguiente.',
           ] },
         ] },
         { id: 'leituras', title: 'Para leer más', blocks: [
           { type: 'p', text: 'Parte de esta información procede de los libros «Educar en Verde», de Heike Freire, y «Bosquescuela», de Philipp Bruchner, que recomendamos para conocer mejor la pedagogía verde. También se basa en el trabajo de Tamara Chubarovsky, que relaciona lenguaje y movimiento.' },
           { type: 'links', items: [
-            { href: 'http://educarenverde.blogspot.com/', text: 'Heike Freire — Educar en Verde' },
+            { href: 'http://educarenverde.blogspot.com/', text: 'Heike Freire: Educar en Verde' },
             { href: 'http://bosquescuela.com/', text: 'Bosquescuela' },
             { href: 'http://www.tamarachubarovsky.com/', text: 'Tamara Chubarovsky' },
           ] },
@@ -268,7 +268,7 @@ export const PAGES = {
       intro: 'Olhamos para cada criança e para o lugar de forma individual. Cuidamos da integração de cada criança com amor, em colaboração e comunicação regular com a família.',
       sections: [
         { id: 'aprender', title: 'Como se aprende aqui', blocks: [
-          { type: 'p', text: 'As crianças adquirem conhecimento sobretudo através do jogo espontâneo e de um acompanhamento emocional respeitoso, em que a natureza é a professora — uma natureza que amamos e respeitamos. Os adultos observam e apoiam o trabalho com as emoções ao mesmo tempo que o desenvolvimento cognitivo e social.' },
+          { type: 'p', text: 'As crianças adquirem conhecimento sobretudo através do jogo espontâneo e de um acompanhamento emocional respeitoso, em que a natureza é a professora, uma natureza que amamos e respeitamos. Os adultos observam e apoiam o trabalho com as emoções ao mesmo tempo que o desenvolvimento cognitivo e social.' },
           { type: 'p', text: 'Privilegiamos a livre circulação, com limites claros, a gestão dos riscos e a autonomia da criança. Queremos que se sintam parte do meio natural, que desenvolvam o sentido crítico e que a sua curiosidade inata seja apoiada. Para aprender responsabilidade, autoestima, resiliência e consciência de si e dos outros, usamos vários momentos do dia:' },
           { type: 'ul', items: [
             'Fazemos fogueiras para nos aquecermos ou prepararmos uma bebida quente. Isto aproxima-nos da natureza, ensina a avaliar os riscos do fogo e a respeitá-la.',
@@ -296,7 +296,7 @@ export const PAGES = {
       intro: 'We look at each child and at the place as unique. We take care of each child’s settling in with love, working with the family and keeping in regular touch.',
       sections: [
         { id: 'aprender', title: 'How learning happens', blocks: [
-          { type: 'p', text: 'Children learn mostly through spontaneous play and respectful emotional support, with nature as the teacher — a nature we love and respect. The adults observe and support emotional growth alongside cognitive and social development.' },
+          { type: 'p', text: 'Children learn mostly through spontaneous play and respectful emotional support, with nature as the teacher, a nature we love and respect. The adults observe and support emotional growth alongside cognitive and social development.' },
           { type: 'p', text: 'We favour free movement with clear limits, managing risk and the child’s independence. We want children to feel part of the natural world, to develop critical thinking and to have their natural curiosity supported. To learn responsibility, self-esteem, resilience and awareness of themselves and others, we use many moments of the day:' },
           { type: 'ul', items: [
             'We make fires to warm up or prepare a hot drink. This brings us closer to nature and teaches how to judge the risks of fire and to respect nature.',
@@ -353,7 +353,7 @@ export const PAGES = {
   'envolve-te': {
     pt: {
       title: 'Envolve-te',
-      intro: 'O projeto vive do tempo, do saber e do apoio de muitas pessoas. Em maior ou menor medida, também nós somos voluntárias e voluntários — e precisamos de mais ajuda.',
+      intro: 'O projeto vive do tempo, do saber e do apoio de muitas pessoas. Em maior ou menor medida, também nós somos voluntárias e voluntários, e precisamos de mais ajuda.',
       sections: [
         { id: 'apoiar', title: 'Como podes ajudar', blocks: [
           { type: 'ul', items: [
@@ -364,13 +364,13 @@ export const PAGES = {
           { type: 'p', parts: ['Para qualquer uma destas formas, escreve para ', MAIL, '.'] },
         ] },
         { id: 'voluntariado', title: 'Ser voluntária ou voluntário é…', blocks: [
-          { type: 'p', text: 'Fazer parte de um projeto educativo inovador, onde a criança está no centro das suas aprendizagens e o adulto é um acompanhante — alguém que apoia e potencia esse processo. Cada pessoa traz os seus conhecimentos e ferramentas, a partir das suas experiências pessoais e profissionais. É um projeto feito pela e para a comunidade.' },
-          { type: 'p', text: 'Ao seres voluntária ou voluntário, contribuis para o crescimento do projeto e das crianças que nele participam — e das que estão para vir. Acreditamos que, ao apoiar cada criança no seu desenvolvimento, contribuímos para o desenvolvimento de toda a comunidade, para o cuidado do planeta e para a mudança que queremos ver no mundo.' },
+          { type: 'p', text: 'Fazer parte de um projeto educativo inovador, onde a criança está no centro das suas aprendizagens e o adulto é um acompanhante, alguém que apoia e potencia esse processo. Cada pessoa traz os seus conhecimentos e ferramentas, a partir das suas experiências pessoais e profissionais. É um projeto feito pela e para a comunidade.' },
+          { type: 'p', text: 'Ao seres voluntária ou voluntário, contribuis para o crescimento do projeto e das crianças que nele participam, e das que estão para vir. Acreditamos que, ao apoiar cada criança no seu desenvolvimento, contribuímos para o desenvolvimento de toda a comunidade, para o cuidado do planeta e para a mudança que queremos ver no mundo.' },
           { type: 'p', parts: ['Todos os meses organizamos ajudadas: momentos de trabalho na quinta, mas também de convívio e de troca de saberes. Vir a uma ajudada é uma forma de aproveitar o que temos para oferecer à comunidade e de nos apoiar. As próximas datas estão na ', { href: 'agenda.html', text: 'Agenda' }, ' e no ', { href: SOCIAL.facebook, text: 'Facebook' }, '.'] },
         ] },
         { id: 'areas', title: 'Áreas do voluntariado', blocks: [
           { type: 'h3', text: 'Atividades artísticas e desportivas' },
-          { type: 'p', text: 'Tens vontade de dinamizar atividades com as crianças, de forma pontual ou regular? Fala com a equipa pedagógica — também aceitamos propostas. Procuramos sobretudo propostas para a tarde.' },
+          { type: 'p', text: 'Tens vontade de dinamizar atividades com as crianças, de forma pontual ou regular? Fala com a equipa pedagógica: também aceitamos propostas. Procuramos sobretudo propostas para a tarde.' },
           { type: 'h3', text: 'Cozinha' },
           { type: 'p', text: 'A cantina social ética prepara refeições saudáveis para as crianças. A tua ajuda é preciosa e bem-vinda, sobretudo entre a manhã e o início da tarde.' },
           { type: 'h3', text: 'Cuidar do bosque' },
@@ -379,7 +379,7 @@ export const PAGES = {
           { type: 'p', parts: ['Tens uma proposta que não encaixa aqui? Escreve para ', MAIL, ' e tentaremos torná-la possível.'] },
         ] },
         { id: 'ces', title: 'Corpo Europeu de Solidariedade, com a Descalças', blocks: [
-          { type: 'p', text: 'A Cooperativa Descalças foi fundada em 2006 por cinco mulheres artistas e empreendedoras sociais que apostam nas artes — sobretudo teatro, música e humor — como ferramenta de transformação social. Instalou-se na Quinta das Avelãs em 2020 e, desde então, a quinta tem acolhido diversos projetos e atividades, com os membros da cooperativa e a comunidade local.' },
+          { type: 'p', text: 'A Cooperativa Descalças foi fundada em 2006 por cinco mulheres artistas e empreendedoras sociais que apostam nas artes (sobretudo teatro, música e humor) como ferramenta de transformação social. Instalou-se na Quinta das Avelãs em 2020 e, desde então, a quinta tem acolhido diversos projetos e atividades, com os membros da cooperativa e a comunidade local.' },
           { type: 'p', text: 'Hoje apoiamos tanto os mais novos, com oportunidades de aprendizagem na natureza, como os mais velhos, combatendo o isolamento social. Os projetos na Quinta das Avelãs dividem-se em três áreas: Educação na Natureza, Permacultura, e Artes Criativas e Cultura. As pessoas voluntárias participam em atividades pedagógicas e em projetos parceiros (Maria d’Alegria, Férias na Quinta, Cantina Social, entre outros), desenvolvendo os seus interesses em educação na natureza, regeneração da natureza, sustentabilidade, alimentação e cultura.' },
           { type: 'p', text: 'Se tens entre 18 e 30 anos, nunca participaste num CES/SVE e queres aprender, refletir e viver um intercâmbio intercultural e intergeracional, este programa pode ser para ti.' },
           { type: 'links', items: [
@@ -392,20 +392,20 @@ export const PAGES = {
     },
     en: {
       title: 'Get involved',
-      intro: 'The project lives on the time, knowledge and support of many people. To a greater or lesser degree we are all volunteers too — and we need more help.',
+      intro: 'The project lives on the time, knowledge and support of many people. To a greater or lesser degree we are all volunteers too, and we need more help.',
       sections: [
         { id: 'apoiar', title: 'How you can help', blocks: [
           { type: 'ul', items: ['By volunteering.', 'With a donation of materials or money.', 'By spreading the word about the project.'] },
           { type: 'p', parts: ['For any of these, write to ', MAIL, '.'] },
         ] },
         { id: 'voluntariado', title: 'Volunteering means…', blocks: [
-          { type: 'p', text: 'Being part of an innovative educational project where children are at the centre of their own learning and the adult is a companion — someone who supports and strengthens that process. Everyone brings their own knowledge and tools from their personal and working life. It is a project made by and for the community.' },
-          { type: 'p', text: 'As a volunteer you help the project grow, and the children in it — and those still to come. We believe that by supporting each child’s growth we support the whole community, care for the planet and help bring the change we want to see in the world.' },
+          { type: 'p', text: 'Being part of an innovative educational project where children are at the centre of their own learning and the adult is a companion, someone who supports and strengthens that process. Everyone brings their own knowledge and tools from their personal and working life. It is a project made by and for the community.' },
+          { type: 'p', text: 'As a volunteer you help the project grow, and the children in it, and those still to come. We believe that by supporting each child’s growth we support the whole community, care for the planet and help bring the change we want to see in the world.' },
           { type: 'p', parts: ['Every month we hold work days: time to work on the farm, but also to meet and share skills. Joining one is a way to enjoy what we offer the community and to support us. Upcoming dates are in the ', { href: 'agenda.html', text: 'Agenda' }, ' and on ', { href: SOCIAL.facebook, text: 'Facebook' }, '.'] },
         ] },
         { id: 'areas', title: 'Ways to volunteer', blocks: [
           { type: 'h3', text: 'Arts and sports' },
-          { type: 'p', text: 'Would you like to lead activities with the children, once or regularly? Talk to the team — proposals are welcome. We mostly look for afternoon activities.' },
+          { type: 'p', text: 'Would you like to lead activities with the children, once or regularly? Talk to the team: proposals are welcome. We mostly look for afternoon activities.' },
           { type: 'h3', text: 'Kitchen' },
           { type: 'p', text: 'The ethical social canteen prepares healthy meals for the children. Your help is precious and welcome, mostly from morning to early afternoon.' },
           { type: 'h3', text: 'Caring for the woods' },
@@ -414,7 +414,7 @@ export const PAGES = {
           { type: 'p', parts: ['Have a proposal that doesn’t fit here? Write to ', MAIL, ' and we will try to make it happen.'] },
         ] },
         { id: 'ces', title: 'European Solidarity Corps, with Descalças', blocks: [
-          { type: 'p', text: 'The Descalças cooperative was founded in 2006 by five women artists and social entrepreneurs who use the arts — especially theatre, music and humour — as a tool for social change. It settled at Quinta das Avelãs in 2020, and since then the farm has hosted many projects and activities with cooperative members and the local community.' },
+          { type: 'p', text: 'The Descalças cooperative was founded in 2006 by five women artists and social entrepreneurs who use the arts (especially theatre, music and humour) as a tool for social change. It settled at Quinta das Avelãs in 2020, and since then the farm has hosted many projects and activities with cooperative members and the local community.' },
           { type: 'p', text: 'Today we support both the youngest, with learning opportunities in nature, and older people, by fighting social isolation. Projects at Quinta das Avelãs fall into three areas: Nature Education, Permaculture, and Creative Arts and Culture. Volunteers take part in educational activities and partner projects (Maria d’Alegria, Férias na Quinta, the social canteen and others), developing their interests in nature education, nature regeneration, sustainability, food and culture.' },
           { type: 'p', text: 'If you are 18 to 30, have never taken part in ESC/EVS, and want to learn, reflect and take part in an intercultural and intergenerational exchange, this programme may be for you.' },
           { type: 'links', items: [
@@ -449,7 +449,7 @@ export const PAGES = {
           { type: 'p', parts: ['¿Tienes una propuesta que no encaja aquí? Escribe a ', MAIL, ' e intentaremos hacerla posible.'] },
         ] },
         { id: 'ces', title: 'Cuerpo Europeo de Solidaridad, con Descalças', blocks: [
-          { type: 'p', text: 'La Cooperativa Descalças fue fundada en 2006 por cinco mujeres artistas y emprendedoras sociales que apuestan por las artes —sobre todo teatro, música y humor— como herramienta de transformación social. Se instaló en la Quinta das Avelãs en 2020 y desde entonces la finca ha acogido muchos proyectos y actividades con los miembros de la cooperativa y la comunidad local.' },
+          { type: 'p', text: 'La Cooperativa Descalças fue fundada en 2006 por cinco mujeres artistas y emprendedoras sociales que apuestan por las artes (sobre todo teatro, música y humor) como herramienta de transformación social. Se instaló en la Quinta das Avelãs en 2020 y desde entonces la finca ha acogido muchos proyectos y actividades con los miembros de la cooperativa y la comunidad local.' },
           { type: 'p', text: 'Hoy apoyamos tanto a los más jóvenes, con oportunidades de aprendizaje en la naturaleza, como a los mayores, combatiendo el aislamiento social. Los proyectos de la Quinta das Avelãs se dividen en tres áreas: Educación en la Naturaleza, Permacultura, y Artes Creativas y Cultura. Las personas voluntarias participan en actividades pedagógicas y en proyectos asociados (Maria d’Alegria, Férias na Quinta, el comedor social, entre otros), desarrollando sus intereses en educación en la naturaleza, regeneración, sostenibilidad, alimentación y cultura.' },
           { type: 'p', text: 'Si tienes entre 18 y 30 años, nunca has participado en un CES/SVE y quieres aprender, reflexionar y vivir un intercambio intercultural e intergeneracional, este programa puede ser para ti.' },
           { type: 'links', items: [
