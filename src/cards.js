@@ -33,8 +33,7 @@ export function storyCard(p, tint = 'bg-peach') {
 }
 
 export function emptyUpcoming() {
-  return h('p', { class: 'empty' }, t('agenda.empty'), ' ',
-    h('a', { href: `mailto:${CONTACT_EMAIL}`, 'data-track': 'email_agenda_empty' }, CONTACT_EMAIL));
+  return h('p', { class: 'empty' }, t('agenda.empty'));
 }
 
 export function emptyDiary() {
@@ -42,3 +41,14 @@ export function emptyDiary() {
 }
 
 export const TINTS = ['bg-peach', 'bg-mint', 'bg-sand'];
+
+// Newsletter teaser on the agenda. Until a newsletter tool is set up, signing up
+// is an email with the subject "Newsletter".
+export function newsletterCard() {
+  return h('aside', { class: 'newsletter' },
+    h('div', {},
+      h('span', { class: 'sheet-label' }, t('news.label')),
+      h('h2', {}, t('news.title')),
+      h('p', {}, t('news.text'))),
+    h('a', { class: 'btn btn-peach', href: `mailto:${CONTACT_EMAIL}?subject=Newsletter`, 'data-track': 'newsletter_signup' }, t('news.cta')));
+}

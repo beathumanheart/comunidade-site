@@ -362,3 +362,11 @@ fieldset.editor-card legend, .checklist legend { font-family: var(--label); font
 
 /* Keep single line breaks inside diary/event text (e.g. short lists) */
 .prose p { white-space: pre-line; }
+
+/* Newsletter teaser (agenda) */
+.newsletter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; background: var(--peach-soft); border: 1.5px dashed var(--line); border-radius: 28px; padding: 26px 30px; }
+.newsletter > div { flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; }
+.newsletter h2 { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; }
+.newsletter p { max-width: 60ch; }
+.newsletter .btn { background: var(--peach); }
+@media (max-width: 520px) { .newsletter { padding: 22px; } .newsletter .btn { width: 100%; } }

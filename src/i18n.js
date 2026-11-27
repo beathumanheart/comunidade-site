@@ -101,7 +101,6 @@ const T = {
   'page.toc': { pt: 'Nesta página', en: 'On this page', es: 'En esta página' },
   'page.moreQuestions': { pt: 'Mais perguntas: Conhecer o projeto', en: 'More questions: Get to know us', es: 'Más preguntas: Conócenos' },
   'page.writeQuestion': { pt: 'Ficou alguma pergunta? Respondemos com gosto.', en: 'Any other question? We are happy to answer.', es: '¿Te queda alguna pregunta? Te respondemos con gusto.' },
-  'page.writeInvolve': { pt: 'Conta-nos como gostarias de participar.', en: 'Tell us how you would like to take part.', es: 'Cuéntanos cómo te gustaría participar.' },
   'footer.know': { pt: 'Conhecer o projeto', en: 'Get to know us', es: 'Conócenos' },
   'footer.daily': { pt: 'O dia a dia', en: 'A day with us', es: 'El día a día' },
   'families.cta': { pt: 'Escrever-nos', en: 'Write to us', es: 'Escríbenos' },
@@ -111,11 +110,15 @@ const T = {
   'agenda.all': { pt: 'Ver tudo', en: 'See all', es: 'Ver todo' },
   'agenda.upcoming': { pt: 'Próximos', en: 'Coming up', es: 'Próximamente' },
   'agenda.diary': { pt: 'Do diário', en: 'From the diary', es: 'Del diario' },
-  'agenda.empty': {
-    pt: 'Ainda não há datas marcadas. Escreve-nos para saberes das próximas.',
-    en: 'No dates set yet. Write to us to hear about the next ones.',
-    es: 'Aún no hay fechas. Escríbenos para enterarte de las próximas.',
+  'agenda.empty': { pt: 'Ainda não há datas marcadas.', en: 'No dates set yet.', es: 'Aún no hay fechas.' },
+  'news.label': { pt: 'Em breve', en: 'Coming soon', es: 'Próximamente' },
+  'news.title': { pt: 'Newsletter', en: 'Newsletter', es: 'Newsletter' },
+  'news.text': {
+    pt: 'Vamos lançar uma newsletter com as próximas datas e as novas histórias do diário. Queres recebê-la?',
+    en: "We're starting a newsletter with upcoming dates and new diary stories. Would you like to get it?",
+    es: 'Vamos a lanzar una newsletter con las próximas fechas y las nuevas historias del diario. ¿Quieres recibirla?',
   },
+  'news.cta': { pt: 'Quero receber', en: 'Sign me up', es: 'Quiero recibirla' },
   'diary.empty': { pt: 'Em breve, as primeiras histórias.', en: 'The first stories are coming soon.', es: 'Pronto, las primeras historias.' },
   'loading': { pt: 'A carregar…', en: 'Loading…', es: 'Cargando…' },
 

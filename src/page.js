@@ -56,10 +56,12 @@ function render() {
     key === 'dia-a-dia'
       ? h('p', { class: 'next-link' }, h('a', { href: url('conhecer.html'), 'data-track': 'daily_to_know' }, t('page.moreQuestions')), h('span', { 'aria-hidden': 'true' }, ' →'))
       : null,
-    h('aside', { class: 'write-us' },
+    // One "write to us" box, only on the Q&A page. "O dia a dia" already ends with
+    // a link to that page, and every section of "Envolve-te" has its own email.
+    key === 'conhecer' ? h('aside', { class: 'write-us' },
       h('h2', {}, t('families.write.t')),
-      h('p', {}, t(key === 'envolve-te' ? 'page.writeInvolve' : 'page.writeQuestion')),
-      mailChip(CONTACT_EMAIL, `email_${key}`))));
+      h('p', {}, t('page.writeQuestion')),
+      mailChip(CONTACT_EMAIL, `email_${key}`)) : null));
 
   // Jump to the section in the address (e.g. conhecer.html#chuva) after rendering.
   if (window.location.hash) {
