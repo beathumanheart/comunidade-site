@@ -4,11 +4,11 @@
 //
 // Block types:  'p' (text or parts), 'h3', 'ul', 'ol', 'links', 'funding'.
 // A "part" is either plain text or { href, text } for a link.
-import { CONTACT_EMAIL, SOCIAL } from '../config.js';
+import { CONTACT_EMAIL, EVENTS_EMAIL, SOCIAL } from '../config.js';
 
 const MAIL = { href: `mailto:${CONTACT_EMAIL}`, text: CONTACT_EMAIL };
-const CES_INFO = 'https://drive.google.com/file/d/162-CiOwFgWuLY-XnRwBELcE4iJ23IKY-/view';
-const CES_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeE6hdJy8A4_iaoHcsdwsDgaJ7tivKUcJ0ApDgr09WwSbiQwg/viewform';
+// Descalças, the cooperative that hosts the CES volunteers.
+const DESC_MAIL = { href: `mailto:${EVENTS_EMAIL}?subject=CES`, text: EVENTS_EMAIL };
 
 export const PAGES = {
   // ---------------------------------------------------------------------
@@ -385,10 +385,7 @@ export const PAGES = {
           { type: 'p', text: 'A Cooperativa Descalças foi fundada em 2006 por cinco mulheres artistas e empreendedoras sociais que apostam nas artes (sobretudo teatro, música e humor) como ferramenta de transformação social. Instalou-se na Quinta das Avelãs em 2020 e, desde então, a quinta tem acolhido diversos projetos e atividades, com os membros da cooperativa e a comunidade local.' },
           { type: 'p', text: 'Hoje apoiamos tanto os mais novos, com oportunidades de aprendizagem na natureza, como os mais velhos, combatendo o isolamento social. Os projetos na Quinta das Avelãs dividem-se em três áreas: Educação na Natureza, Permacultura, e Artes Criativas e Cultura. As pessoas voluntárias participam em atividades pedagógicas e em projetos parceiros (Maria d’Alegria, Férias na Quinta, Cantina Social, entre outros), desenvolvendo os seus interesses em educação na natureza, regeneração da natureza, sustentabilidade, alimentação e cultura.' },
           { type: 'p', text: 'Se tens entre 18 e 30 anos, nunca participaste num CES/SVE e queres aprender, refletir e viver um intercâmbio intercultural e intergeracional, este programa pode ser para ti.' },
-          { type: 'links', items: [
-            { href: CES_INFO, text: 'Informação sobre o programa (Google Drive)' },
-            { href: CES_FORM, text: 'Formulário de candidatura' },
-          ] },
+          { type: 'p', parts: ['Para saber mais ou te candidatares, escreve à Descalças: ', DESC_MAIL, '.'] },
           { type: 'funding', key: 'ces' },
         ] },
       ],
@@ -420,10 +417,7 @@ export const PAGES = {
           { type: 'p', text: 'The Descalças cooperative was founded in 2006 by five women artists and social entrepreneurs who use the arts (especially theatre, music and humour) as a tool for social change. It settled at Quinta das Avelãs in 2020, and since then the farm has hosted many projects and activities with cooperative members and the local community.' },
           { type: 'p', text: 'Today we support both the youngest, with learning opportunities in nature, and older people, by fighting social isolation. Projects at Quinta das Avelãs fall into three areas: Nature Education, Permaculture, and Creative Arts and Culture. Volunteers take part in educational activities and partner projects (Maria d’Alegria, Férias na Quinta, the social canteen and others), developing their interests in nature education, nature regeneration, sustainability, food and culture.' },
           { type: 'p', text: 'If you are 18 to 30, have never taken part in ESC/EVS, and want to learn, reflect and take part in an intercultural and intergenerational exchange, this programme may be for you.' },
-          { type: 'links', items: [
-            { href: CES_INFO, text: 'About the programme (Google Drive)' },
-            { href: CES_FORM, text: 'Application form' },
-          ] },
+          { type: 'p', parts: ['To find out more or apply, write to Descalças: ', DESC_MAIL, '.'] },
           { type: 'funding', key: 'ces' },
         ] },
       ],
@@ -455,10 +449,7 @@ export const PAGES = {
           { type: 'p', text: 'La Cooperativa Descalças fue fundada en 2006 por cinco mujeres artistas y emprendedoras sociales que apuestan por las artes (sobre todo teatro, música y humor) como herramienta de transformación social. Se instaló en la Quinta das Avelãs en 2020 y desde entonces la finca ha acogido muchos proyectos y actividades con los miembros de la cooperativa y la comunidad local.' },
           { type: 'p', text: 'Hoy apoyamos tanto a los más jóvenes, con oportunidades de aprendizaje en la naturaleza, como a los mayores, combatiendo el aislamiento social. Los proyectos de la Quinta das Avelãs se dividen en tres áreas: Educación en la Naturaleza, Permacultura, y Artes Creativas y Cultura. Las personas voluntarias participan en actividades pedagógicas y en proyectos asociados (Maria d’Alegria, Férias na Quinta, el comedor social, entre otros), desarrollando sus intereses en educación en la naturaleza, regeneración, sostenibilidad, alimentación y cultura.' },
           { type: 'p', text: 'Si tienes entre 18 y 30 años, nunca has participado en un CES/SVE y quieres aprender, reflexionar y vivir un intercambio intercultural e intergeneracional, este programa puede ser para ti.' },
-          { type: 'links', items: [
-            { href: CES_INFO, text: 'Información sobre el programa (Google Drive)' },
-            { href: CES_FORM, text: 'Formulario de solicitud' },
-          ] },
+          { type: 'p', parts: ['Para saber más o presentar tu candidatura, escribe a Descalças: ', DESC_MAIL, '.'] },
           { type: 'funding', key: 'ces' },
         ] },
       ],
