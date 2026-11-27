@@ -338,7 +338,7 @@ export const PAGES = {
         { id: 'rotina', title: 'La rutina', blocks: [
           { type: 'p', text: 'El día incluye momentos como:' },
           { type: 'ol', items: ['Canción de bienvenida y círculo de la palabra', 'Paseo por la finca', 'Juego libre', 'Cuento', 'Actividad guiada'] },
-          { type: 'p', parts: ['Seguimos el calendario escolar de la agrupación de escuelas de Marvão, adaptado a nuestras necesidades. Para saber los días y horarios actuales, escribe a ', MAIL, '.'] },
+          { type: 'p', parts: ['Seguimos el mismo calendario escolar que los colegios públicos de Marvão, adaptado a nuestras necesidades. Para saber los días y horarios actuales, escribe a ', MAIL, '.'] },
         ] },
         { id: 'quem', title: 'Quién acompaña', blocks: [
           { type: 'p', text: 'Los niños están siempre acompañados por adultos que han participado en formaciones de educación en la naturaleza, primeros auxilios y comunicación no violenta, entre otras. El proyecto cuenta también con personas de la comunidad, voluntariado regular y la participación activa de las familias.' },
