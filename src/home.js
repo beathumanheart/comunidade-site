@@ -1,5 +1,6 @@
 import './styles.css';
 import { mountLayout } from './layout.js';
+import { mountGalleries } from './gallery.js';
 import { initAnalytics } from './analytics.js';
 import { lang } from './i18n.js';
 import { h, url } from './dom.js';
@@ -9,6 +10,7 @@ import { eventCard, storyCard, emptyUpcoming, emptyDiary, TINTS } from './cards.
 import { CONTACT_EMAIL, FUNDING, PLACES } from './config.js';
 
 mountLayout();
+mountGalleries();
 initAnalytics();
 
 const mail = (subject) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
