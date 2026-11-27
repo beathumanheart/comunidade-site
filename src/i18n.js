@@ -9,7 +9,7 @@ const T = {
   'skip': { pt: 'Saltar para o conteúdo', en: 'Skip to content', es: 'Saltar al contenido' },
   'nav.label': { pt: 'Principal', en: 'Main', es: 'Principal' },
   'nav.menu': { pt: 'Menu', en: 'Menu', es: 'Menú' },
-  'nav.community': { pt: 'A Comunidade de Aprendizagem', en: 'The Learning Community', es: 'La Comunidad de Aprendizaje' },
+  'nav.community': { pt: 'A Comunidade', en: 'The Community', es: 'La Comunidad' },
   'nav.families': { pt: 'Para famílias', en: 'For families', es: 'Para familias' },
   'nav.agenda': { pt: 'Agenda e diário', en: 'Agenda & diary', es: 'Agenda y diario' },
   'nav.involve': { pt: 'Envolve-te', en: 'Get involved', es: 'Participa' },
