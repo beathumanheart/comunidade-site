@@ -4,8 +4,8 @@
 export const LANGS = ['pt', 'en', 'es'];
 
 const T = {
-  'brand.name': { pt: 'Comunidade de Aprendizagem', en: 'Comunidade de Aprendizagem', es: 'Comunidade de Aprendizagem' },
-  'brand.sub': { pt: 'Name is coming', en: 'Name is coming', es: 'Name is coming' },
+  'brand.name': { pt: 'Bosque das Avelãs', en: 'Bosque das Avelãs', es: 'Bosque das Avelãs' },
+  'brand.sub': { pt: 'Comunidade de Aprendizagem', en: 'Learning Community', es: 'Comunidad de Aprendizaje' },
   'skip': { pt: 'Saltar para o conteúdo', en: 'Skip to content', es: 'Saltar al contenido' },
   'nav.label': { pt: 'Principal', en: 'Main', es: 'Principal' },
   'nav.menu': { pt: 'Menu', en: 'Menu', es: 'Menú' },

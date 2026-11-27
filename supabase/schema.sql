@@ -1,4 +1,4 @@
--- Comunidade de Aprendizagem website — database setup for Supabase.
+-- Bosque das Avelãs website — database setup for Supabase.
 -- Run once: Supabase dashboard → SQL Editor → New query → paste all → Run.
 -- Safe to run again (it skips what already exists).
 --

@@ -1,6 +1,6 @@
-# Comunidade de Aprendizagem — website
+# Bosque das Avelãs, Comunidade de Aprendizagem: website
 
-The public website of the Comunidade de Aprendizagem in Marvão (name is coming),
+The public website of Bosque das Avelãs, the Comunidade de Aprendizagem in Marvão,
 built from the design agreed by the external comms team.
 
 - **Public site:** homepage, *Conhecer o projeto* (questions families ask), *O dia a dia*, *Envolve-te*, *Agenda e diário*, event and story pages, privacy page — in Portuguese, English and Spanish.
@@ -83,7 +83,7 @@ landscapes. Max 5 MB, JPG/PNG/WebP. Always fill in the image description.
 
 When the team agrees to replace the WordPress site (sync rule: website change):
 
-1. Add a `public/CNAME` file containing `bosque-escola-avelas.org` (or the new domain).
+1. Add a `public/CNAME` file containing `bosque-das-avelas.org` (the new domain).
 2. GitHub variable `BASE_PATH` = `/`.
 3. Point the domain's DNS to GitHub Pages (Settings → Pages → Custom domain shows the records).
 4. Update the Supabase *Site URL* and *Redirect URLs* to the new domain.
