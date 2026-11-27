@@ -79,7 +79,6 @@ function footer() {
         tr('footer.assoc', {}, 'div'))),
     h('div', { class: 'wrap footer-rule' },
       tr('brand.sub', { class: 'footer-sub' }),
-      tr('footer.rule'),
       updated));
 }
 
