@@ -3,8 +3,39 @@ import { supabase } from './supabase.js';
 import { lang } from './i18n.js';
 
 // Shown only while Supabase is not connected, so the preview has real content.
+// Once Supabase is connected, add these through the members' area instead.
 // Facts from the Mergulho de Outono 2026 page on the current site.
 const SAMPLE = [
+  {
+    id: 'voluntarias-ces',
+    kind: 'story',
+    status: 'published',
+    starts_on: '2026-11-27',
+    ends_on: null,
+    place: 'quinta',
+    place_other: null,
+    signup_url: null,
+    funding: 'ces',
+    image_url: null,
+    i18n: {
+      pt: {
+        title: 'Conheça as nossas voluntárias',
+        summary: 'Desde 2022, jovens do Corpo Europeu de Solidariedade vivem e aprendem connosco na quinta. Ano a ano, quem passou por cá.',
+        body: 'Em 2022, a Descalças, Cooperativa Integral recebeu a sua primeira voluntária do Corpo Europeu de Solidariedade. Desde então acolhe três voluntárias por ano, cada uma com as suas tarefas e projetos. Participam nas atividades pedagógicas com as crianças e em projetos parceiros, como a Maria d’Alegria, as Férias na Quinta e a Cantina Social, e aprendem sobre forest school, regeneração da natureza, sustentabilidade, alimentação e cultura.\n\nAs voluntárias, ano a ano:\n2025/2026: Marie, Martina e Chiara C.\n2024/2025: Chiara C., Ilaria e Eleni\n2023/2024: Belén, Irini e Chiara\n2022/2023: Francesca, Paiju e Zoë\n\nAs primeiras três, nas suas palavras:\n\nFrancesca (Itália) foi a primeira a chegar, em março de 2022. Cuidou da quinta com jardinagem, construção e pintura, acompanhou a Maria d’Alegria nos espetáculos como técnica e cenógrafa e, de vez em quando, trabalhou com as crianças. «Ser voluntária, para mim, é ter vontade de mudar as coisas para melhor, ajudar e deixar uma marca.»\n\nPaiju (Finlândia) chegou em setembro de 2022 e trabalhou sobretudo com o grupo dos mais pequenos: apoiou os educadores, planeou atividades e fez brinquedos artesanais. «Sinto que a comunidade me dá espaço para crescer e aprender, e oferece apoio quando preciso.»\n\nZoë (Dinamarca) chegou em janeiro de 2023 e acompanhou o grupo dos mais velhos do início ao fim do dia, planeando as suas próprias atividades. «És parte de uma comunidade, uma espécie de família onde as pessoas se preocupam umas com as outras.»\n\nObrigada, voluntárias, pela vossa generosidade e dedicação. A comunidade não seria a mesma sem vocês.\n\nOs pontos de vista e as opiniões expressas são as do(s) autor(es) e não refletem necessariamente a posição da União Europeia ou da Agência Nacional Erasmus+ Juventude/Desporto e Corpo Europeu de Solidariedade. Nem a União Europeia nem a autoridade que concede a subvenção podem ser tidas como responsáveis por essas opiniões.',
+      },
+      en: {
+        title: 'Meet our volunteers',
+        summary: 'Since 2022, young people from the European Solidarity Corps have lived and learned with us at the farm. Here is who has joined us, year by year.',
+        body: 'In 2022, Descalças, Cooperativa Integral welcomed its first European Solidarity Corps volunteer. Since then it hosts three volunteers a year, each with her own tasks and projects. They take part in the learning activities with the children and in partner projects such as Maria d’Alegria, Férias na Quinta and the Cantina Social, and learn about forest school, nature regeneration, sustainability, food and culture.\n\nOur volunteers, year by year:\n2025/2026: Marie, Martina and Chiara C.\n2024/2025: Chiara C., Ilaria and Eleni\n2023/2024: Belén, Irini and Chiara\n2022/2023: Francesca, Paiju and Zoë\n\nThe first three, in their own words:\n\nFrancesca (Italy) was the very first to arrive, in March 2022. She looked after the farm through gardening, building and painting, joined Maria d’Alegria’s shows as technician and set designer, and from time to time worked with the children. “For me, volunteering means wanting to change things for the better, to help and to leave a mark.”\n\nPaiju (Finland) arrived in September 2022 and worked mostly with the youngest group: she supported the educators, planned activities and made handmade toys. “I feel the community gives me space to grow and learn, and support when I need it.”\n\nZoë (Denmark) arrived in January 2023 and stayed with the older group from the start to the end of the day, planning her own activities. “You are part of a community, a kind of family where people care about each other.”\n\nThank you, volunteers, for your generosity and dedication. The community would not be the same without you.\n\nViews and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or the National Agency Erasmus+ Youth/Sport and European Solidarity Corps. Neither the European Union nor the granting authority can be held responsible for them.',
+      },
+      es: {
+        title: 'Conoce a nuestras voluntarias',
+        summary: 'Desde 2022, jóvenes del Cuerpo Europeo de Solidaridad viven y aprenden con nosotros en la finca. Año a año, quién ha pasado por aquí.',
+        body: 'En 2022, Descalças, Cooperativa Integral recibió a su primera voluntaria del Cuerpo Europeo de Solidaridad. Desde entonces acoge a tres voluntarias al año, cada una con sus propias tareas y proyectos. Participan en las actividades pedagógicas con los niños y en proyectos asociados, como Maria d’Alegria, Férias na Quinta y la Cantina Social, y aprenden sobre forest school, regeneración de la naturaleza, sostenibilidad, alimentación y cultura.\n\nNuestras voluntarias, año a año:\n2025/2026: Marie, Martina y Chiara C.\n2024/2025: Chiara C., Ilaria y Eleni\n2023/2024: Belén, Irini y Chiara\n2022/2023: Francesca, Paiju y Zoë\n\nLas tres primeras, en sus propias palabras:\n\nFrancesca (Italia) fue la primera en llegar, en marzo de 2022. Cuidó de la finca con jardinería, construcción y pintura, acompañó a Maria d’Alegria en sus espectáculos como técnica y escenógrafa y, de vez en cuando, trabajó con los niños. «Para mí, ser voluntaria es tener ganas de cambiar las cosas a mejor, ayudar y dejar huella.»\n\nPaiju (Finlandia) llegó en septiembre de 2022 y trabajó sobre todo con el grupo de los más pequeños: apoyó a los educadores, planificó actividades e hizo juguetes artesanales. «Siento que la comunidad me da espacio para crecer y aprender, y apoyo cuando lo necesito.»\n\nZoë (Dinamarca) llegó en enero de 2023 y acompañó al grupo de los mayores de principio a fin del día, planificando sus propias actividades. «Eres parte de una comunidad, una especie de familia donde la gente se preocupa por los demás.»\n\nGracias, voluntarias, por vuestra generosidad y dedicación. La comunidad no sería la misma sin vosotras.\n\nLos puntos de vista y opiniones expresados son únicamente los del autor o autores y no reflejan necesariamente los de la Unión Europea ni los de la Agencia Nacional Erasmus+ Juventud/Deporte y Cuerpo Europeo de Solidaridad. Ni la Unión Europea ni la autoridad otorgante pueden ser consideradas responsables de ellos.',
+      },
+    },
+    updated_at: '2026-11-27T22:00:00Z',
+  },
   {
     id: 'mergulho-outono-2026',
     kind: 'event',

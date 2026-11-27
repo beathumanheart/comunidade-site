@@ -359,3 +359,6 @@ fieldset.editor-card legend, .checklist legend { font-family: var(--label); font
   .mail-chip-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .mail-chip-icon svg { width: 20px; height: 20px; }
 }
+
+/* Keep single line breaks inside diary/event text (e.g. short lists) */
+.prose p { white-space: pre-line; }
