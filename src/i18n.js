@@ -5,6 +5,8 @@ export const LANGS = ['pt', 'en', 'es'];
 
 const T = {
   'brand.name': { pt: 'Bosque das Avelãs', en: 'Bosque das Avelãs', es: 'Bosque das Avelãs' },
+  'mail.copy': { pt: 'Copiar', en: 'Copy', es: 'Copiar' },
+  'mail.copied': { pt: 'Copiado!', en: 'Copied!', es: '¡Copiado!' },
   'brand.sub': { pt: 'Comunidade de Aprendizagem', en: 'Learning Community', es: 'Comunidad de Aprendizaje' },
   'skip': { pt: 'Saltar para o conteúdo', en: 'Skip to content', es: 'Saltar al contenido' },
   'nav.label': { pt: 'Principal', en: 'Main', es: 'Principal' },

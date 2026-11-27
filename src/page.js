@@ -6,6 +6,7 @@ import { initAnalytics } from './analytics.js';
 import { t, lang } from './i18n.js';
 import { h, url } from './dom.js';
 import { PAGES } from './content/pages.js';
+import { mailChip } from './mailchip.js';
 import { CONTACT_EMAIL, FUNDING } from './config.js';
 
 mountLayout();
@@ -58,7 +59,7 @@ function render() {
     h('aside', { class: 'write-us' },
       h('h2', {}, t('families.write.t')),
       h('p', {}, t(key === 'envolve-te' ? 'page.writeInvolve' : 'page.writeQuestion')),
-      h('a', { class: 'btn btn-peach', href: `mailto:${CONTACT_EMAIL}`, 'data-track': `email_${key}` }, CONTACT_EMAIL))));
+      mailChip(CONTACT_EMAIL, `email_${key}`))));
 
   // Jump to the section in the address (e.g. conhecer.html#chuva) after rendering.
   if (window.location.hash) {

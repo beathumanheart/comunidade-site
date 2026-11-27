@@ -342,3 +342,20 @@ fieldset.editor-card legend, .checklist legend { font-family: var(--label); font
 .next-link { font-weight: 700; }
 .write-us { background: var(--band); border-radius: 28px; padding: 28px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .write-us h2 { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; }
+
+/* Email pill with copy button (src/mailchip.js) */
+.mail-chip { display: inline-flex; align-items: stretch; max-width: 100%; min-height: 48px; border-radius: 999px; background: var(--peach); color: var(--ink); font-weight: 700; overflow: hidden; }
+.mail-chip-addr { display: block; align-self: center; align-items: center; padding: 10px 18px 10px 24px; color: inherit; text-decoration: none; user-select: all; -webkit-user-select: all; cursor: text; overflow-wrap: anywhere; min-width: 0; }
+.mail-chip-addr:hover { text-decoration: underline; text-underline-offset: 3px; }
+.mail-chip-copy { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; padding: 10px 20px 10px 14px; border: 0; border-left: 1.5px dashed rgba(61, 56, 102, 0.35); background: transparent; color: inherit; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.2s ease; }
+.mail-chip-copy:hover { background: #E6B3A0; }
+.mail-chip-copy:focus-visible, .mail-chip-addr:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.mail-chip-copy.is-done { background: var(--mint-soft); color: var(--sage); }
+.mail-chip-icon { display: inline-flex; }
+.mail-chip-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 520px) {
+  .mail-chip-addr { padding: 10px 12px 10px 20px; font-size: 16px; overflow-wrap: normal; }
+  .mail-chip-copy { padding: 10px 16px 10px 12px; }
+  .mail-chip-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mail-chip-icon svg { width: 20px; height: 20px; }
+}
