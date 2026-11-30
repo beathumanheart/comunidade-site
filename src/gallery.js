@@ -27,6 +27,8 @@ export const GALLERIES = {
   ],
   shelters: [
     A('Círculo de troncos sob as árvores', 'A circle of logs under the trees', 'Círculo de troncos bajo los árboles'),
+    A('A cúpula geodésica entre as árvores', 'The geodesic dome among the trees', 'La cúpula geodésica entre los árboles'),
+    A('Bancos e cabides de madeira à entrada da cabana', 'Wooden benches and coat hooks at the cabin entrance', 'Bancos y percheros de madera a la entrada de la cabaña'),
   ],
   marvao: [
     A('Albufeira perto de Marvão', 'Reservoir near Marvão', 'Embalse cerca de Marvão'),
