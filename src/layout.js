@@ -100,14 +100,62 @@ async function notice(slot) {
   } catch (e) { /* no notice */ }
 }
 
+// Sticky header: compact with a soft shadow once the page is scrolled, and its
+// height is shared with CSS so jumps to a section don't hide under it.
+function stickyHeader(head) {
+  const root = document.documentElement;
+  const setHeight = () => root.style.setProperty('--header-h', `${head.offsetHeight}px`);
+  new ResizeObserver(setHeight).observe(head);
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { head.classList.toggle('is-scrolled', window.scrollY > 40); ticking = false; });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  // On phones, close the menu after choosing a link.
+  const nav = head.querySelector('.site-nav');
+  const toggle = head.querySelector('.nav-toggle');
+  nav.addEventListener('click', (e) => {
+    if (e.target.closest('a') && nav.classList.contains('open')) {
+      nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus();
+    }
+  });
+}
+
+// Round "back to top" button, shown after scrolling down a screen or so.
+function backToTop() {
+  const btn = h('button', { class: 'to-top', type: 'button', 'data-i18n-aria': 'nav.top', 'aria-label': t('nav.top') });
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>';
+  btn.addEventListener('click', () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    document.querySelector('.brand')?.focus({ preventScroll: true });
+  });
+  const update = () => btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.9);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+  return btn;
+}
+
 export function mountLayout() {
   const top = document.getElementById('site-header');
   const bottom = document.getElementById('site-footer');
   if (top) {
     const slot = h('div', { class: 'notice-slot' });
-    top.replaceWith(h('div', {}, h('a', { class: 'skip', href: '#main' }, tr('skip')), slot, header()));
+    // Placed directly in <body> (not in a wrapper) so the header can stick to the top.
+    const head = header();
+    top.replaceWith(h('a', { class: 'skip', href: '#main' }, tr('skip')), slot, head);
     notice(slot);
+    stickyHeader(head);
   }
+  document.body.append(backToTop());
   if (bottom) bottom.replaceWith(footer());
   applyI18n();
 }
