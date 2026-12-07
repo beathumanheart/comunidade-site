@@ -94,8 +94,10 @@ create policy "members write posts" on public.posts
   for all to authenticated using (public.is_member()) with check (public.is_member());
 
 -- 2b. Readable addresses (/diario/<slug>, /agenda/<slug>) ------------------
--- The slug comes from the Portuguese title. It follows the title while the post
--- is a draft and stays fixed once published, so shared links keep working.
+-- The slug is short: the part of the Portuguese title before a colon or dash
+-- ("Martina: nove meses…" → martina), else its first three meaningful words
+-- ("Mergulho de Outono 2026" → mergulho-outono-2026). It follows the title while
+-- the post is a draft and stays fixed once published, so shared links keep working.
 alter table public.posts add column if not exists slug text;
 create unique index if not exists posts_slug_key on public.posts (slug);
 
@@ -108,6 +110,25 @@ as $$
       'áàâãäåçéèêëíìîïñóòôõöúùûüýÿÁÀÂÃÄÅÇÉÈÊËÍÌÎÏÑÓÒÔÕÖÚÙÛÜÝ',
       'aaaaaaceeeeiiiinooooouuuuyyAAAAAACEEEEIIIINOOOOOUUUUY')),
     '[^a-z0-9]+', '-', 'g'));
+$$;
+
+create or replace function public.short_slug(title text)
+returns text
+language sql immutable set search_path = ''
+as $$
+  select coalesce(string_agg(w, '-' order by i), '')
+  from (
+    select w, i
+    from unnest(string_to_array(public.slugify(split_part(regexp_replace(coalesce(title, ''), '\s[-–—]\s', ':'), ':', 1)), '-'))
+      with ordinality as t(w, i)
+    where w <> '' and w not in (
+      'a','o','as','os','um','uma','uns','umas','de','do','da','dos','das','no','na','nos','nas','em','ao','aos','e',
+      'com','por','para','pelo','pela','nossa','nossas','nosso','nossos','sua','suas','seu','seus',
+      'el','la','los','las','del','y','en','con','nuestra','nuestras','nuestro','nuestros',
+      'the','an','of','and','in','on','our','to')
+    order by i
+    limit 3
+  ) words;
 $$;
 
 create or replace function public.set_post_slug()
@@ -124,7 +145,7 @@ begin
      and (tg_op = 'INSERT' or old.status = 'published') then
     return new;
   end if;
-  base := trim(both '-' from left(public.slugify(new.i18n -> 'pt' ->> 'title'), 60));
+  base := public.short_slug(new.i18n -> 'pt' ->> 'title');
   if base = '' then base := 'publicacao'; end if;
   candidate := base;
   while exists (select 1 from public.posts p where p.slug = candidate and p.id <> new.id) loop

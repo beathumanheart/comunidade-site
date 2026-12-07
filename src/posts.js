@@ -9,7 +9,7 @@ import { url } from './dom.js';
 const SAMPLE = [
   {
     id: 'voluntarias-ces',
-    slug: 'conheca-as-nossas-voluntarias',
+    slug: 'conheca-voluntarias',
     kind: 'story',
     status: 'published',
     starts_on: '2026-11-27',
@@ -43,7 +43,7 @@ const SAMPLE = [
   },
   {
     id: 'mergulho-outono-2026',
-    slug: 'mergulho-de-outono-2026',
+    slug: 'mergulho-outono-2026',
     kind: 'event',
     status: 'published',
     starts_on: '2026-11-07',
