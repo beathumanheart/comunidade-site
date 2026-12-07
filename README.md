@@ -5,6 +5,7 @@ built from the design agreed by the external comms team.
 
 - **Public site:** homepage, *Conhecer o projeto* (questions families ask), *O dia a dia*, *Envolve-te*, *Agenda e diário*, event and story pages, privacy page — in Portuguese, English and Spanish.
 - **Members' area** (`/membros/`): sign in with email + password; create, edit and publish events and diary stories, the top notice and images. **One role: Admin.**
+- **Team wiki** (members' area → *Team wiki*): how the site, domain, newsletter and email were set up and how to run them, for the next comms team. Members only: its text lives in Supabase behind the login, never in this public repository.
 - **Hosting:** GitHub Pages, published automatically on every push to `main`.
 - **Accounts and content:** [Supabase](https://supabase.com) (EU region).
 - **Visit counts:** [PostHog Cloud EU](https://posthog.com), cookieless — no cookie banner needed for it.
@@ -36,6 +37,8 @@ de Outono 2026) and the members' area says it is not connected yet.
    - `SUPABASE_URL` = the Project URL
    - `SUPABASE_ANON_KEY` = the anon / publishable key (it is public by design; the database rules protect the data)
 8. Re-run the *Publish to GitHub Pages* workflow.
+
+**Team wiki:** section 6 of `schema.sql` creates the members-only wiki table. The starter pages are in a separate SQL file kept with the comms team's project files (not in this public repository): paste it into the SQL Editor once. After that, members edit the wiki in the members' area.
 
 **Invite the first member:** Authentication → Users → **Invite user** → their email. They get a link, choose a password (10+ characters) and land in the members' area. Remove people with *Delete user* when they leave at the end of a season.
 
@@ -117,7 +120,8 @@ src/
   page.js       renders the text pages
   content/pages.js  texts of Conhecer / O dia a dia / Envolve-te (PT/EN/ES)
   analytics.js  PostHog EU, cookieless
-  admin.js      members' area
+  admin.js      members' area (incl. the team wiki)
+  markdown.js   safe Markdown → DOM for wiki pages (no innerHTML)
   login.js      sign-in, invite and password reset
   styles.css    design tokens and styles
 supabase/schema.sql   tables, Admin role rules, image storage

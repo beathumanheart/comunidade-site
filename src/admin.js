@@ -6,6 +6,7 @@ import { t, setLang, applyI18n, LANGS, lang, formatRange } from './i18n.js';
 import { h, url } from './dom.js';
 import { eventStatus, safeUrl, postUrl } from './posts.js';
 import { SUPABASE_URL, POSTHOG_DASHBOARD_URL, PLACES } from './config.js';
+import { renderMarkdown } from './markdown.js';
 
 const root = document.getElementById('admin');
 const TEXT_FIELDS = ['title', 'summary', 'body', 'audience', 'price', 'image_alt'];
@@ -13,17 +14,25 @@ const TEXT_FIELDS = ['title', 'summary', 'body', 'audience', 'price', 'image_alt
 const state = {
   user: null,
   posts: [],
-  view: 'list', // 'list' | 'edit' | 'notice' | 'members'
+  view: 'list', // 'list' | 'edit' | 'notice' | 'members' | 'wiki' | 'wikiEdit'
   draft: null,
   editLang: 'pt',
   checks: [false, false, false, false],
   notice: null,
   members: [],
+  wiki: [], // members-only wiki pages: { slug, title, body, position, updated_at, updated_by }
+  wikiSlug: null,
+  wikiDraft: null,
   message: null,
   busy: false,
 };
 
-const go = (view) => { state.view = view; state.message = null; render(); window.scrollTo(0, 0); };
+const go = (view) => {
+  state.view = view; state.message = null; render(); window.scrollTo(0, 0);
+  // Keep the address in step with the wiki page shown, so it can be bookmarked and shared with members.
+  const hash = view === 'wiki' && state.wikiSlug ? `#wiki/${state.wikiSlug}` : view === 'wiki' ? '#wiki' : '';
+  if (window.location.hash !== hash) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hash}`);
+};
 const fail = (error) => { state.busy = false; state.message = { kind: 'error', text: `${t('admin.error')} ${error.message || error}` }; render(); };
 const msg = () => (state.message ? h('p', { class: `msg msg-${state.message.kind}`, role: state.message.kind === 'error' ? 'alert' : 'status' }, state.message.text) : null);
 
@@ -134,6 +143,61 @@ async function loadMembers() {
   const { data, error } = await supabase.from('members').select('email, added_at').order('added_at');
   if (error) throw error;
   state.members = data;
+}
+
+// ---------- wiki (members only: the database refuses it to anyone who is not a member) ----------
+const WIKI_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+async function loadWiki() {
+  const { data, error } = await supabase.from('wiki_pages').select('*').order('position').order('title');
+  // PGRST205 / 42P01: the wiki table does not exist yet (supabase/schema.sql section 6 not run).
+  if (error) throw (error.code === 'PGRST205' || error.code === '42P01') ? new Error(t('wiki.notSetUp')) : error;
+  state.wiki = data;
+  if (!state.wiki.some((p) => p.slug === state.wikiSlug)) state.wikiSlug = state.wiki[0]?.slug || null;
+}
+
+function openWikiPage(slug) {
+  if (!state.wiki.some((p) => p.slug === slug)) { state.message = { kind: 'error', text: `${t('wiki.notFound')} ${slug}` }; render(); return; }
+  state.wikiSlug = slug;
+  go('wiki');
+}
+
+function editWikiPage(page) {
+  state.wikiDraft = page
+    ? { ...page, isNew: false }
+    : { slug: '', title: '', body: '', position: (Math.max(0, ...state.wiki.map((p) => p.position)) + 10), isNew: true };
+  go('wikiEdit');
+}
+
+async function saveWikiPage() {
+  const d = state.wikiDraft;
+  const title = (d.title || '').trim();
+  const slug = (d.slug || '').trim().toLowerCase();
+  if (!title) { state.message = { kind: 'error', text: t('wiki.needTitle') }; render(); return; }
+  if (!WIKI_SLUG_RE.test(slug)) { state.message = { kind: 'error', text: t('wiki.badSlug') }; render(); return; }
+  state.busy = true; render();
+  const row = { title, body: d.body || '', position: Number(d.position) || 100 };
+  const q = d.isNew
+    ? supabase.from('wiki_pages').insert({ slug, ...row }).select().single()
+    : supabase.from('wiki_pages').update(row).eq('slug', slug).select().single();
+  const { error } = await q;
+  if (error) return fail(error);
+  state.busy = false;
+  await loadWiki().catch(() => {});
+  state.wikiSlug = slug;
+  go('wiki');
+  state.message = { kind: 'ok', text: t('admin.saved') };
+  render();
+}
+
+async function deleteWikiPage() {
+  const d = state.wikiDraft;
+  if (d.isNew || !window.confirm(t('admin.confirmDelete'))) return;
+  const { error } = await supabase.from('wiki_pages').delete().eq('slug', d.slug);
+  if (error) return fail(error);
+  state.wikiSlug = null;
+  await loadWiki();
+  go('wiki');
 }
 
 // ---------- views ----------
@@ -285,9 +349,61 @@ function membersView() {
       h('tbody', {}, state.members.map((m) => h('tr', {}, h('td', {}, m.email), h('td', {}, t('admin.role')), h('td', {}, new Date(m.added_at).toLocaleDateString(lang() === 'pt' ? 'pt-PT' : lang()))))))));
 }
 
+function wikiView() {
+  const page = state.wiki.find((p) => p.slug === state.wikiSlug);
+  const locale = lang() === 'pt' ? 'pt-PT' : lang();
+  return h('section', { class: 'admin-section' },
+    h('div', { class: 'split-head' },
+      h('h1', { class: 'h-section' }, t('wiki.title')),
+      h('button', { class: 'btn btn-outline btn-small', type: 'button', onclick: () => editWikiPage(null) }, t('wiki.new'))),
+    h('p', { class: 'hint' }, t('wiki.private')),
+    msg(),
+    state.wiki.length
+      ? h('div', { class: 'wiki' },
+        h('nav', { class: 'wiki-toc', 'aria-label': t('wiki.title') },
+          h('ol', {}, state.wiki.map((p) => h('li', {}, h('a', {
+            href: `#wiki/${p.slug}`, 'aria-current': p.slug === state.wikiSlug ? 'page' : null,
+            onclick: (e) => { e.preventDefault(); openWikiPage(p.slug); },
+          }, p.title))))),
+        page ? h('article', { class: 'wiki-page editor-card' },
+          h('div', { class: 'split-head' },
+            h('h2', { class: 'wiki-title' }, page.title),
+            h('button', { class: 'link-btn', type: 'button', onclick: () => editWikiPage(page) }, t('admin.edit'))),
+          page.updated_at ? h('p', { class: 'hint' }, `${t('admin.lastChange')}: ${new Date(page.updated_at).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}${page.updated_by ? ` · ${page.updated_by}` : ''}`) : null,
+          h('div', { class: 'wiki-body' }, renderMarkdown(page.body, openWikiPage))) : null)
+      : h('p', { class: 'empty' }, t('wiki.empty')));
+}
+
+function wikiEditView() {
+  const d = state.wikiDraft;
+  const set = (k) => (e) => { d[k] = e.target.value; };
+  return h('section', { class: 'admin-section' },
+    h('div', { class: 'split-head' },
+      h('h1', { class: 'h-section', style: 'font-size: 48px' }, `${t('admin.editing')}: ${d.title || t('wiki.new')}`),
+      h('button', { class: 'btn btn-outline btn-small', type: 'button', onclick: () => go('wiki') }, t('admin.cancel'))),
+    msg(),
+    h('form', { class: 'editor', onsubmit: (e) => { e.preventDefault(); saveWikiPage(); } },
+      h('div', { class: 'editor-card' },
+        h('div', { class: 'field' }, h('label', { for: 'w-title' }, t('admin.f.title')),
+          h('input', { id: 'w-title', type: 'text', value: d.title, oninput: set('title') })),
+        h('div', { class: 'grid-2' },
+          h('div', { class: 'field' }, h('label', { for: 'w-slug' }, t('wiki.slug')),
+            h('input', { id: 'w-slug', type: 'text', value: d.slug, disabled: !d.isNew, pattern: '[a-z0-9-]+', oninput: set('slug') }),
+            h('span', { class: 'hint' }, t('wiki.slugHint'))),
+          h('div', { class: 'field' }, h('label', { for: 'w-pos' }, t('wiki.position')),
+            h('input', { id: 'w-pos', type: 'number', step: '1', value: String(d.position), oninput: set('position') }))),
+        h('div', { class: 'field' }, h('label', { for: 'w-body' }, t('wiki.body')),
+          h('textarea', { id: 'w-body', class: 'wiki-source', rows: 26, spellcheck: 'true', oninput: set('body') }, d.body),
+          h('span', { class: 'hint' }, t('wiki.markdownHint')))),
+      h('p', { class: 'hint' }, t('wiki.noSecrets')),
+      h('div', { class: 'btn-row', style: 'justify-content:flex-start; align-items:center' },
+        h('button', { class: 'btn btn-peach', type: 'submit', disabled: state.busy }, t('wiki.save')),
+        d.isNew ? null : h('button', { class: 'link-btn danger', type: 'button', onclick: deleteWikiPage }, t('admin.delete')))));
+}
+
 function shell(content) {
   const navBtn = (view, key, onOpen) => h('button', {
-    type: 'button', class: 'admin-nav-btn', 'aria-current': state.view === view || (view === 'list' && state.view === 'edit') ? 'page' : null,
+    type: 'button', class: 'admin-nav-btn', 'aria-current': state.view === view || (view === 'list' && state.view === 'edit') || (view === 'wiki' && state.view === 'wikiEdit') ? 'page' : null,
     onclick: async () => { if (onOpen) { try { await onOpen(); } catch (e) { fail(e); return; } } go(view); },
   }, t(key));
   return [
@@ -303,6 +419,7 @@ function shell(content) {
         navBtn('list', 'admin.posts', loadPosts),
         navBtn('notice', 'admin.notice', loadNoticeSetting),
         navBtn('members', 'admin.members', loadMembers),
+        navBtn('wiki', 'wiki.title', loadWiki),
         POSTHOG_DASHBOARD_URL ? h('a', { class: 'admin-nav-btn', href: POSTHOG_DASHBOARD_URL, target: '_blank', rel: 'noopener' }, t('admin.visits'), h('span', { 'aria-hidden': 'true' }, ' ↗')) : null,
         h('p', { class: 'admin-hint' }, t('admin.rulesHint'))),
       h('main', { id: 'main', class: 'admin-main' }, content)),
@@ -311,7 +428,7 @@ function shell(content) {
 
 function render() {
   applyI18n();
-  const content = { list: listView, edit: editView, notice: noticeView, members: membersView }[state.view]();
+  const content = { list: listView, edit: editView, notice: noticeView, members: membersView, wiki: wikiView, wikiEdit: wikiEditView }[state.view]();
   root.replaceChildren(...shell(content));
 }
 
@@ -334,5 +451,13 @@ function blocked(text) {
     return;
   }
   try { await loadPosts(); } catch (e) { fail(e); return; }
+  // membros/#wiki or membros/#wiki/<page> opens the wiki straight away.
+  const wikiHash = window.location.hash.match(/^#wiki(?:\/([a-z0-9-]+))?$/);
+  if (wikiHash) {
+    try { await loadWiki(); } catch (e) { fail(e); return; }
+    if (wikiHash[1] && state.wiki.some((p) => p.slug === wikiHash[1])) state.wikiSlug = wikiHash[1];
+    go('wiki');
+    return;
+  }
   render();
 })();
