@@ -205,3 +205,33 @@ create policy "members delete images" on storage.objects
 -- insert into public.members (user_id, email)
 --   select id, email from auth.users where email = 'name@example.com'
 --   on conflict do nothing;
+
+-- 6. Team wiki (members only) ---------------------------------------------
+-- How the site, domain, newsletter and email were set up, written for the next
+-- comms team. Members read and edit it in the members' area → Team wiki.
+-- Nobody else can read it: there is no policy for anonymous visitors, and the
+-- repository (which is public) holds only this table, never the wiki's text.
+-- Never write passwords or keys in it.
+create table if not exists public.wiki_pages (
+  slug       text primary key check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  title      text not null check (title <> ''),
+  body       text not null default '',
+  position   int  not null default 100,
+  updated_at timestamptz not null default now(),
+  updated_by text
+);
+alter table public.wiki_pages enable row level security;
+
+drop trigger if exists wiki_touch on public.wiki_pages;
+create trigger wiki_touch before insert or update on public.wiki_pages
+  for each row execute function public.touch_post();
+
+drop policy if exists "members read the wiki" on public.wiki_pages;
+create policy "members read the wiki" on public.wiki_pages
+  for select to authenticated using (public.is_member());
+
+drop policy if exists "members write the wiki" on public.wiki_pages;
+create policy "members write the wiki" on public.wiki_pages
+  for all to authenticated using (public.is_member()) with check (public.is_member());
+
+revoke all on public.wiki_pages from anon;

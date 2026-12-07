@@ -351,6 +351,21 @@ const T = {
     es: 'Para invitar a alguien: en Supabase, abre Authentication → Users → Invite user y escribe el email. La persona recibe un enlace para elegir la contraseña. Para eliminar: en la misma pantalla, Delete user. Al final de cada temporada, elimina a quien dejó el equipo.',
   },
   'admin.members.open': { pt: 'Abrir os utilizadores no Supabase', en: 'Open users in Supabase', es: 'Abrir usuarios en Supabase' },
+  'wiki.title': { pt: 'Wiki da equipa', en: 'Team wiki', es: 'Wiki del equipo' },
+  'wiki.private': { pt: 'Só membros veem esta wiki: como o site, a newsletter, o domínio e o email foram montados e como se gerem. Nunca escrevas aqui palavras-passe nem chaves.', en: 'Only members can see this wiki: how the site, newsletter, domain and email were set up and how to run them. Never write passwords or keys here.', es: 'Solo los miembros ven esta wiki: cómo se montaron el sitio, la newsletter, el dominio y el email, y cómo gestionarlos. Nunca escribas aquí contraseñas ni claves.' },
+  'wiki.new': { pt: '+ Nova página', en: '+ New page', es: '+ Nueva página' },
+  'wiki.empty': { pt: 'A wiki ainda está vazia. Corre o ficheiro de páginas iniciais no Supabase ou cria a primeira página.', en: 'The wiki is still empty. Run the starter pages file in Supabase or create the first page.', es: 'La wiki aún está vacía. Ejecuta el archivo de páginas iniciales en Supabase o crea la primera página.' },
+  'wiki.notSetUp': { pt: 'A wiki ainda não está criada na base de dados: corre a secção 6 de supabase/schema.sql no SQL Editor do Supabase.', en: 'The wiki is not set up in the database yet: run section 6 of supabase/schema.sql in the Supabase SQL Editor.', es: 'La wiki aún no está creada en la base de datos: ejecuta la sección 6 de supabase/schema.sql en el SQL Editor de Supabase.' },
+  'wiki.notFound': { pt: 'Página não encontrada:', en: 'Page not found:', es: 'Página no encontrada:' },
+  'wiki.slug': { pt: 'Endereço da página', en: 'Page address', es: 'Dirección de la página' },
+  'wiki.slugHint': { pt: 'Minúsculas, números e hífens (ex.: newsletter). Não muda depois de criada.', en: 'Lowercase letters, numbers and hyphens (e.g. newsletter). It cannot change once created.', es: 'Minúsculas, números y guiones (p. ej. newsletter). No cambia una vez creada.' },
+  'wiki.position': { pt: 'Ordem no índice', en: 'Order in the index', es: 'Orden en el índice' },
+  'wiki.body': { pt: 'Texto', en: 'Text', es: 'Texto' },
+  'wiki.markdownHint': { pt: 'Markdown: # Título, - lista, 1. passos, **negrito**, `código`, [texto](https://…), [outra página](wiki:endereco), > nota, | tabelas |.', en: 'Markdown: # Heading, - list, 1. steps, **bold**, `code`, [text](https://…), [another page](wiki:address), > note, | tables |.', es: 'Markdown: # Título, - lista, 1. pasos, **negrita**, `código`, [texto](https://…), [otra página](wiki:direccion), > nota, | tablas |.' },
+  'wiki.noSecrets': { pt: 'Antes de guardar: sem palavras-passe, chaves, códigos de recuperação nem dados de cartões.', en: 'Before saving: no passwords, keys, recovery codes or card details.', es: 'Antes de guardar: sin contraseñas, claves, códigos de recuperación ni datos de tarjetas.' },
+  'wiki.save': { pt: 'Guardar página', en: 'Save page', es: 'Guardar página' },
+  'wiki.needTitle': { pt: 'Falta o título.', en: 'The title is missing.', es: 'Falta el título.' },
+  'wiki.badSlug': { pt: 'O endereço só pode ter minúsculas, números e hífens.', en: 'The address can only have lowercase letters, numbers and hyphens.', es: 'La dirección solo puede tener minúsculas, números y guiones.' },
 };
 
 // Language: ?lang=en|es in the address wins (so a shared link opens in the
