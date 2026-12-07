@@ -14,6 +14,8 @@ export default defineConfig({
         home: resolve(__dirname, 'index.html'),
         agenda: resolve(__dirname, 'agenda.html'),
         evento: resolve(__dirname, 'evento.html'),
+        // GitHub Pages serves 404.html for any unknown path: it renders /diario/<slug> and /agenda/<slug>.
+        notfound: resolve(__dirname, '404.html'),
         privacidade: resolve(__dirname, 'privacidade.html'),
         conhecer: resolve(__dirname, 'conhecer.html'),
         diaadia: resolve(__dirname, 'dia-a-dia.html'),

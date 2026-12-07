@@ -4,7 +4,7 @@ import './styles.css';
 import { supabase, IMAGES_BUCKET } from './supabase.js';
 import { t, setLang, applyI18n, LANGS, lang, formatRange } from './i18n.js';
 import { h, url } from './dom.js';
-import { eventStatus, safeUrl } from './posts.js';
+import { eventStatus, safeUrl, postUrl } from './posts.js';
 import { SUPABASE_URL, POSTHOG_DASHBOARD_URL, PLACES } from './config.js';
 
 const root = document.getElementById('admin');
@@ -250,7 +250,7 @@ function editView() {
       h('div', { class: 'btn-row', style: 'justify-content:flex-start; align-items:center' },
         h('button', { class: 'btn btn-peach', type: 'button', disabled: !allChecked || state.busy, onclick: () => save('published') }, t('admin.publish')),
         h('button', { class: 'btn btn-outline', type: 'button', disabled: state.busy, onclick: () => save('draft') }, t(d.status === 'published' ? 'admin.unpublish' : 'admin.saveDraft')),
-        d.id && d.status === 'published' ? h('a', { href: url(`evento.html?id=${d.id}`), target: '_blank', rel: 'noopener' }, t('admin.preview')) : null,
+        d.id && d.status === 'published' ? h('a', { href: postUrl(d), target: '_blank', rel: 'noopener' }, t('admin.preview')) : null,
         d.id ? h('button', { class: 'link-btn danger', type: 'button', onclick: remove }, t('admin.delete')) : null),
       d.updated_at ? h('p', { class: 'hint' }, `${t('admin.lastChange')}: ${d.updated_by || '—'}, ${new Date(d.updated_at).toLocaleString(lang() === 'pt' ? 'pt-PT' : lang())}`) : null));
 }
