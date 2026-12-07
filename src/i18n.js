@@ -322,11 +322,28 @@ const T = {
   'admin.members.open': { pt: 'Abrir os utilizadores no Supabase', en: 'Open users in Supabase', es: 'Abrir usuarios en Supabase' },
 };
 
+// Language: ?lang=en|es in the address wins (so a shared link opens in the
+// language it was shared in), then the visitor's last choice, then Portuguese.
 let current = 'pt';
 try {
   const saved = localStorage.getItem('lang');
   if (LANGS.includes(saved)) current = saved;
 } catch (e) { /* storage unavailable: stay in Portuguese */ }
+const fromUrl = new URLSearchParams(window.location.search).get('lang');
+if (LANGS.includes(fromUrl)) {
+  current = fromUrl;
+  try { localStorage.setItem('lang', fromUrl); } catch (e) { /* ignore */ }
+}
+
+// Keep ?lang= in the address in step with the language shown (none for Portuguese),
+// so copying the address shares the page in that language.
+function syncUrl() {
+  const u = new URL(window.location.href);
+  if (current === 'pt') u.searchParams.delete('lang');
+  else u.searchParams.set('lang', current);
+  if (u.href !== window.location.href) window.history.replaceState(window.history.state, '', u.href);
+}
+syncUrl();
 
 export function lang() { return current; }
 
@@ -340,6 +357,7 @@ export function setLang(next) {
   if (!LANGS.includes(next)) return;
   current = next;
   try { localStorage.setItem('lang', next); } catch (e) { /* ignore */ }
+  syncUrl();
   applyI18n();
   document.dispatchEvent(new CustomEvent('langchange', { detail: next }));
 }

@@ -71,7 +71,8 @@ function render() {
   } catch (e) { post = null; }
   // Show the readable address once the post has one.
   if (post && id && !slug && post.slug) {
-    window.history.replaceState(null, '', url(postPath(post)) + window.location.hash);
+    const q = lang() === 'pt' ? '' : `?lang=${lang()}`;
+    window.history.replaceState(null, '', url(postPath(post)) + q + window.location.hash);
   }
   render();
 })();
