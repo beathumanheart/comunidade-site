@@ -2,7 +2,7 @@
 import { h, url } from './dom.js';
 import { t, formatRange } from './i18n.js';
 import { text, eventStatus, safeUrl, postUrl } from './posts.js';
-import { CONTACT_EMAIL } from './config.js';
+import { NEWSLETTER_FORM_URL } from './config.js';
 
 const statusChip = (s) => h('span', { class: `chip chip-${s}` }, t(`status.${s}`));
 
@@ -41,13 +41,21 @@ export function emptyDiary() {
 
 export const TINTS = ['bg-peach', 'bg-mint', 'bg-sand'];
 
-// Newsletter teaser on the agenda. Until a newsletter tool is set up, signing up
-// is an email with the subject "Newsletter".
+// Newsletter box on the agenda. Signing up opens the Brevo hosted form (double opt-in);
+// after confirming, Brevo sends people back to agenda.html?newsletter=confirmed.
 export function newsletterCard() {
+  const confirmed = new URLSearchParams(location.search).get('newsletter') === 'confirmed';
+  if (confirmed) {
+    return h('aside', { class: 'newsletter' },
+      h('div', {},
+        h('span', { class: 'sheet-label' }, t('news.confirmed.label')),
+        h('h2', {}, t('news.confirmed.title')),
+        h('p', {}, t('news.confirmed.text'))));
+  }
   return h('aside', { class: 'newsletter' },
     h('div', {},
       h('span', { class: 'sheet-label' }, t('news.label')),
       h('h2', {}, t('news.title')),
       h('p', {}, t('news.text'))),
-    h('a', { class: 'btn btn-peach', href: `mailto:${CONTACT_EMAIL}?subject=Newsletter`, 'data-track': 'newsletter_signup' }, t('news.cta')));
+    h('a', { class: 'btn btn-peach', href: NEWSLETTER_FORM_URL, target: '_blank', rel: 'noopener', 'data-track': 'newsletter_signup' }, t('news.cta')));
 }

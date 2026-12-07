@@ -9,6 +9,8 @@ export const POSTHOG_HOST = 'https://eu.i.posthog.com'; // PostHog Cloud EU (Fra
 export const POSTHOG_DASHBOARD_URL = import.meta.env.VITE_POSTHOG_DASHBOARD_URL || '';
 
 export const CONTACT_EMAIL = 'correiodobea@gmail.com';
+// Brevo (Bosque account) hosted sign-up form, double opt-in, list "Newsletter Bosque das Avelas".
+export const NEWSLETTER_FORM_URL = 'https://d9814ec1.sibforms.com/serve/MUIFADjF22wNtEosq149b5BHD7GiLXPPIcp88WuAHZP5H5XK5Kj3NmgF7snMF3bg-UEX2P_oDNeAkf5YduWDdOpuY-WGQ-Bsz4b6KBc4lKqeE3rFyMHzBnsDI4UV1ramjVigioSdh8pJmhRrLOHUVdc3M130p2l65y8yuYRpAZYTO40LPqiEt47f1TPqXCUpwEW86KO3uvMzlFRLmw==';
 export const EVENTS_EMAIL = 'descalcas@gmail.com';
 
 export const SOCIAL = {
