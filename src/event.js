@@ -2,15 +2,18 @@ import './styles.css';
 import { mountLayout } from './layout.js';
 import { initAnalytics } from './analytics.js';
 import { t, lang, formatRange } from './i18n.js';
-import { h, paragraphs, url } from './dom.js';
-import { loadOne, text, eventStatus, isTranslated, safeUrl } from './posts.js';
+import { h, paragraphs, url, BASE } from './dom.js';
+import { loadOne, loadBySlug, postPath, text, eventStatus, isTranslated, safeUrl } from './posts.js';
 import { CONTACT_EMAIL, EVENTS_EMAIL, FUNDING, PLACES } from './config.js';
 import { fundingParts } from './funding.js';
 
 mountLayout();
 initAnalytics();
 
+// Served as evento.html?id=… (old links) and, through 404.html, as /diario/<slug> or /agenda/<slug>.
 const id = new URLSearchParams(window.location.search).get('id');
+const pathMatch = window.location.pathname.slice(BASE.length).match(/^(?:diario|agenda)\/([^/]+)\/?$/);
+const slug = pathMatch ? decodeURIComponent(pathMatch[1]).toLowerCase() : null;
 let post = null;
 
 function placeName(p) {
@@ -62,7 +65,14 @@ function render() {
 }
 
 (async () => {
-  try { post = id ? await loadOne(id) : null; } catch (e) { post = null; }
+  try {
+    if (slug) post = await loadBySlug(slug);
+    else if (id) post = await loadOne(id);
+  } catch (e) { post = null; }
+  // Show the readable address once the post has one.
+  if (post && id && !slug && post.slug) {
+    window.history.replaceState(null, '', url(postPath(post)) + window.location.hash);
+  }
   render();
 })();
 document.addEventListener('langchange', render);

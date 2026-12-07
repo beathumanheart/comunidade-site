@@ -93,6 +93,56 @@ drop policy if exists "members write posts" on public.posts;
 create policy "members write posts" on public.posts
   for all to authenticated using (public.is_member()) with check (public.is_member());
 
+-- 2b. Readable addresses (/diario/<slug>, /agenda/<slug>) ------------------
+-- The slug comes from the Portuguese title. It follows the title while the post
+-- is a draft and stays fixed once published, so shared links keep working.
+alter table public.posts add column if not exists slug text;
+create unique index if not exists posts_slug_key on public.posts (slug);
+
+create or replace function public.slugify(value text)
+returns text
+language sql immutable set search_path = ''
+as $$
+  select trim(both '-' from regexp_replace(
+    lower(translate(coalesce(value, ''),
+      'áàâãäåçéèêëíìîïñóòôõöúùûüýÿÁÀÂÃÄÅÇÉÈÊËÍÌÎÏÑÓÒÔÕÖÚÙÛÜÝ',
+      'aaaaaaceeeeiiiinooooouuuuyyAAAAAACEEEEIIIINOOOOOUUUUY')),
+    '[^a-z0-9]+', '-', 'g'));
+$$;
+
+create or replace function public.set_post_slug()
+returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  base text;
+  candidate text;
+  n int := 1;
+begin
+  -- Keep the slug of a post that is (and was) published.
+  if coalesce(new.slug, '') <> '' and new.status = 'published'
+     and (tg_op = 'INSERT' or old.status = 'published') then
+    return new;
+  end if;
+  base := trim(both '-' from left(public.slugify(new.i18n -> 'pt' ->> 'title'), 60));
+  if base = '' then base := 'publicacao'; end if;
+  candidate := base;
+  while exists (select 1 from public.posts p where p.slug = candidate and p.id <> new.id) loop
+    n := n + 1;
+    candidate := base || '-' || n;
+  end loop;
+  new.slug := candidate;
+  return new;
+end;
+$$;
+
+drop trigger if exists posts_slug on public.posts;
+create trigger posts_slug before insert or update on public.posts
+  for each row execute function public.set_post_slug();
+
+-- Give the posts that already exist their slug.
+update public.posts set slug = null where slug is null;
+
 -- 3. Site settings (top notice) ------------------------------------------
 create table if not exists public.settings (
   key        text primary key,

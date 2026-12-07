@@ -1,11 +1,10 @@
 // Event cards and diary story cards, shared by the homepage and the agenda page.
 import { h, url } from './dom.js';
 import { t, formatRange } from './i18n.js';
-import { text, eventStatus, safeUrl } from './posts.js';
+import { text, eventStatus, safeUrl, postUrl } from './posts.js';
 import { CONTACT_EMAIL } from './config.js';
 
 const statusChip = (s) => h('span', { class: `chip chip-${s}` }, t(`status.${s}`));
-const postUrl = (p) => url(`evento.html?id=${encodeURIComponent(p.id)}`);
 
 export function eventCard(p) {
   const s = eventStatus(p);

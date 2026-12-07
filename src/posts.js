@@ -1,6 +1,7 @@
 // Events and diary stories: loading, status and text helpers.
 import { supabase } from './supabase.js';
 import { lang } from './i18n.js';
+import { url } from './dom.js';
 
 // Shown only while Supabase is not connected, so the preview has real content.
 // Once Supabase is connected, add these through the members' area instead.
@@ -8,6 +9,7 @@ import { lang } from './i18n.js';
 const SAMPLE = [
   {
     id: 'voluntarias-ces',
+    slug: 'conheca-as-nossas-voluntarias',
     kind: 'story',
     status: 'published',
     starts_on: '2026-11-27',
@@ -41,6 +43,7 @@ const SAMPLE = [
   },
   {
     id: 'mergulho-outono-2026',
+    slug: 'mergulho-de-outono-2026',
     kind: 'event',
     status: 'published',
     starts_on: '2026-11-07',
@@ -135,6 +138,26 @@ export async function loadPublic() {
 export async function loadOne(id) {
   if (!supabase) return SAMPLE.find((p) => p.id === id) || null;
   const { data, error } = await supabase.from('posts').select('*').eq('id', id).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+// Readable addresses: /diario/<slug> for stories, /agenda/<slug> for events.
+// The database gives each post its slug (see supabase/schema.sql, section 2b).
+// Posts without one yet keep the old evento.html?id=… address, which also keeps working.
+export const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function postPath(post) {
+  if (post.slug && SLUG_RE.test(post.slug)) return `${post.kind === 'event' ? 'agenda' : 'diario'}/${post.slug}`;
+  return `evento.html?id=${encodeURIComponent(post.id)}`;
+}
+
+export const postUrl = (post) => url(postPath(post));
+
+export async function loadBySlug(slug) {
+  if (!SLUG_RE.test(slug)) return null;
+  if (!supabase) return SAMPLE.find((p) => p.slug === slug) || null;
+  const { data, error } = await supabase.from('posts').select('*').eq('slug', slug).maybeSingle();
   if (error) throw error;
   return data;
 }
