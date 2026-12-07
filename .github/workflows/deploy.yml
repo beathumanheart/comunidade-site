@@ -26,8 +26,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          # "/<repo-name>/" for the github.io preview; set repository variable BASE_PATH to "/" once a custom domain is used.
-          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
+          # The site is served at the root of https://bosque-das-avelas.org, so assets live under "/".
+          # (A repository variable BASE_PATH still overrides this if ever needed.)
+          BASE_PATH: ${{ vars.BASE_PATH || '/' }}
           # Public browser keys (Settings → Secrets and variables → Actions → Variables).
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}

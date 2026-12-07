@@ -79,14 +79,18 @@ landscapes. Max 5 MB, JPG/PNG/WebP. Always fill in the image description.
 
 ---
 
-## Later: the real domain
+## Domain: bosque-das-avelas.org
 
-When the team agrees to replace the WordPress site (sync rule: website change):
+The site is published at **https://bosque-das-avelas.org** (www redirects to it).
 
-1. Add a `public/CNAME` file containing `bosque-das-avelas.org` (the new domain).
-2. GitHub variable `BASE_PATH` = `/`.
-3. Point the domain's DNS to GitHub Pages (Settings → Pages → Custom domain shows the records).
-4. Update the Supabase *Site URL* and *Redirect URLs* to the new domain.
+- DNS is on Cloudflare, *DNS only* (grey cloud): four `A` records for `@` →
+  `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`,
+  and `CNAME` `www` → `beathumanheart.github.io`.
+- GitHub: Settings → Pages → Custom domain = `bosque-das-avelas.org`, *Enforce HTTPS* on.
+  `public/CNAME` records the same domain.
+- The build uses base path `/` (see `.github/workflows/deploy.yml`).
+- Supabase → Authentication → URL Configuration: *Site URL* and *Redirect URLs*
+  must use `https://bosque-das-avelas.org`.
 
 ---
 

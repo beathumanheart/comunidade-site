@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// BASE_PATH is set by the GitHub Pages workflow to "/<repo-name>/".
-// For a custom domain later, set it to "/".
+// The site is served at the root of bosque-das-avelas.org, so the base is "/".
+// BASE_PATH can override it (e.g. "/<repo-name>/" for a github.io preview).
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
   define: {
