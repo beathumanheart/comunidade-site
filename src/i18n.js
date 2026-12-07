@@ -112,14 +112,21 @@ const T = {
   'agenda.upcoming': { pt: 'Próximos', en: 'Coming up', es: 'Próximamente' },
   'agenda.diary': { pt: 'Do diário', en: 'From the diary', es: 'Del diario' },
   'agenda.empty': { pt: 'Ainda não há datas marcadas.', en: 'No dates set yet.', es: 'Aún no hay fechas.' },
-  'news.label': { pt: 'Em breve', en: 'Coming soon', es: 'Próximamente' },
+  'news.label': { pt: 'Novidades', en: 'News', es: 'Novedades' },
   'news.title': { pt: 'Newsletter', en: 'Newsletter', es: 'Newsletter' },
   'news.text': {
-    pt: 'Vamos lançar uma newsletter com as próximas datas e as novas histórias do diário. Queres recebê-la?',
-    en: "We're starting a newsletter with upcoming dates and new diary stories. Would you like to get it?",
-    es: 'Vamos a lanzar una newsletter con las próximas fechas y las nuevas historias del diario. ¿Quieres recibirla?',
+    pt: 'As próximas datas e as novas histórias do diário, no teu email. Enviamos-te um email para confirmares, e podes sair quando quiseres.',
+    en: 'Upcoming dates and new diary stories, in your inbox. We send you an email to confirm, and you can unsubscribe at any time.',
+    es: 'Las próximas fechas y las nuevas historias del diario, en tu correo. Te enviamos un correo para confirmar, y puedes darte de baja cuando quieras.',
   },
   'news.cta': { pt: 'Quero receber', en: 'Sign me up', es: 'Quiero recibirla' },
+  'news.confirmed.label': { pt: 'Confirmado', en: 'Confirmed', es: 'Confirmado' },
+  'news.confirmed.title': { pt: 'Obrigado!', en: 'Thank you!', es: '¡Gracias!' },
+  'news.confirmed.text': {
+    pt: 'A tua inscrição na newsletter está confirmada. Até breve!',
+    en: 'Your newsletter subscription is confirmed. See you soon!',
+    es: 'Tu suscripción a la newsletter está confirmada. ¡Hasta pronto!',
+  },
   'diary.empty': { pt: 'Em breve, as primeiras histórias.', en: 'The first stories are coming soon.', es: 'Pronto, las primeras historias.' },
   'loading': { pt: 'A carregar…', en: 'Loading…', es: 'Cargando…' },
 
@@ -209,6 +216,12 @@ const T = {
     pt: 'Uma criança ainda não pode decidir como a sua imagem é usada, e uma fotografia publicada pode ser copiada e alterada. Por isso não mostramos rostos de crianças, mesmo com consentimento: mostramos mãos, costas, atividades e paisagens. Nenhuma criança deve ser reconhecível pela imagem, pela legenda ou pelas etiquetas.',
     en: "A child cannot yet decide how their image is used, and a published photo can be copied and altered. So we do not show children's faces, even with consent: we show hands, backs, activities and landscapes. No child should be recognisable from the image, its caption or its tags.",
     es: 'Un niño aún no puede decidir cómo se usa su imagen, y una foto publicada puede copiarse y alterarse. Por eso no mostramos caras de niños, ni siquiera con consentimiento: mostramos manos, espaldas, actividades y paisajes. Ningún niño debe ser reconocible por la imagen, el pie de foto o las etiquetas.',
+  },
+  'privacy.news.t': { pt: 'Newsletter', en: 'Newsletter', es: 'Newsletter' },
+  'privacy.news.b': {
+    pt: 'Se te inscreveres na newsletter, o teu email fica guardado no Brevo, um serviço europeu de email, só para te enviarmos a newsletter. Só entras na lista depois de confirmares pelo link que te enviamos. Cada email tem um link para sair, e apagamos o teu endereço se nos pedires.',
+    en: 'If you sign up for the newsletter, your email address is stored with Brevo, a European email service, only so we can send you the newsletter. You only join the list after you confirm through the link we send you. Every email has an unsubscribe link, and we delete your address if you ask us.',
+    es: 'Si te suscribes a la newsletter, tu correo se guarda en Brevo, un servicio europeo de email, solo para enviarte la newsletter. Solo entras en la lista después de confirmar con el enlace que te enviamos. Cada correo tiene un enlace para darte de baja, y borramos tu dirección si nos lo pides.',
   },
   'privacy.contact': { pt: 'Perguntas sobre os teus dados: escreve para', en: 'Questions about your data: write to', es: 'Preguntas sobre tus datos: escribe a' },
 
