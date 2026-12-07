@@ -377,6 +377,13 @@ fieldset.editor-card legend, .checklist legend { font-family: var(--label); font
 .newsletter h2 { font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1; }
 .newsletter p { max-width: 60ch; }
 .newsletter .btn { background: var(--peach); }
+.newsletter-form { flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px; }
+.newsletter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-row input { flex: 1 1 200px; width: auto; min-height: 48px; border-radius: 999px; padding: 11px 18px; }
+.newsletter-row .btn { flex: none; }
+.newsletter-form .hint { font-size: 14px; color: var(--muted); margin: 0; }
+.newsletter-form .hint a { color: inherit; }
+.newsletter-form .msg { margin: 0; background: var(--white); border: 1.5px solid var(--peach); }
 @media (max-width: 520px) { .newsletter { padding: 22px; } .newsletter .btn { width: 100%; } }
 
 /* EU emblem "Funded by the European Union" (src/funding.js) */

@@ -1,6 +1,7 @@
 // Event cards and diary story cards, shared by the homepage and the agenda page.
 import { h, url } from './dom.js';
-import { t, formatRange } from './i18n.js';
+import { t, formatRange, lang } from './i18n.js';
+import { track } from './analytics.js';
 import { text, eventStatus, safeUrl, postUrl } from './posts.js';
 import { NEWSLETTER_FORM_URL } from './config.js';
 
@@ -41,21 +42,69 @@ export function emptyDiary() {
 
 export const TINTS = ['bg-peach', 'bg-mint', 'bg-sand'];
 
-// Newsletter box on the agenda. Signing up opens the Brevo hosted form (double opt-in);
-// after confirming, Brevo sends people back to agenda.html?newsletter=confirmed.
+// Newsletter box on the agenda: a sign-up form in the site's own style and the
+// visitor's language. It posts to the Brevo form (double opt-in), so people join
+// the list only after clicking the link in the confirmation email. After that,
+// Brevo sends them to agenda.html?newsletter=confirmed, which shows a thank-you.
+// State lives outside the card, so switching language keeps what was typed or sent.
+const news = { email: '', status: 'idle' }; // idle | sending | sent | error | invalid
+
+async function subscribe(e) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  if (news.status === 'sending') return;
+  news.email = form.EMAIL.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(news.email)) { news.status = 'invalid'; return refresh(); }
+  news.status = 'sending'; refresh();
+  const body = new FormData();
+  body.append('EMAIL', news.email);
+  body.append('email_address_check', form.email_address_check.value); // honeypot, stays empty
+  body.append('locale', lang());
+  try {
+    const res = await fetch(`${NEWSLETTER_FORM_URL}?isAjax=1`, { method: 'POST', body });
+    const data = await res.json().catch(() => ({}));
+    news.status = data.success ? 'sent' : (data.errors && data.errors.EMAIL ? 'invalid' : 'error');
+  } catch (err) {
+    news.status = 'error';
+  }
+  if (news.status === 'sent') track('newsletter_signup_sent', { lang: lang() });
+  refresh();
+}
+
+function refresh() {
+  const box = document.querySelector('aside.newsletter');
+  if (box) box.replaceWith(newsletterCard());
+}
+
 export function newsletterCard() {
   const confirmed = new URLSearchParams(location.search).get('newsletter') === 'confirmed';
-  if (confirmed) {
-    return h('aside', { class: 'newsletter' },
+  if (confirmed || news.status === 'sent') {
+    const k = confirmed ? 'news.confirmed' : 'news.sent';
+    return h('aside', { class: 'newsletter', 'aria-live': 'polite' },
       h('div', {},
-        h('span', { class: 'sheet-label' }, t('news.confirmed.label')),
-        h('h2', {}, t('news.confirmed.title')),
-        h('p', {}, t('news.confirmed.text'))));
+        h('span', { class: 'sheet-label' }, t(`${k}.label`)),
+        h('h2', {}, t(`${k}.title`)),
+        h('p', {}, t(`${k}.text`))));
   }
+  const sending = news.status === 'sending';
+  const problem = news.status === 'invalid' ? t('news.invalid') : news.status === 'error' ? t('news.error') : null;
   return h('aside', { class: 'newsletter' },
     h('div', {},
       h('span', { class: 'sheet-label' }, t('news.label')),
       h('h2', {}, t('news.title')),
       h('p', {}, t('news.text'))),
-    h('a', { class: 'btn btn-peach', href: NEWSLETTER_FORM_URL, target: '_blank', rel: 'noopener', 'data-track': 'newsletter_signup' }, t('news.cta')));
+    h('form', { class: 'newsletter-form', novalidate: true, onsubmit: subscribe },
+      h('label', { for: 'news-email', class: 'visually-hidden' }, t('news.email')),
+      h('div', { class: 'newsletter-row' },
+        h('input', { type: 'email', id: 'news-email', name: 'EMAIL', autocomplete: 'email', required: true,
+          placeholder: t('news.placeholder'), value: news.email, 'aria-invalid': news.status === 'invalid' ? 'true' : null,
+          'aria-describedby': 'news-hint' }),
+        h('button', { class: 'btn btn-peach', type: 'submit', disabled: sending, 'data-track': 'newsletter_signup' },
+          sending ? t('news.sending') : t('news.cta'))),
+      // Honeypot for bots, hidden from people and screen readers.
+      h('input', { type: 'text', name: 'email_address_check', value: '', tabindex: '-1', autocomplete: 'off',
+        'aria-hidden': 'true', class: 'visually-hidden' }),
+      problem ? h('p', { class: 'msg msg-error', role: 'alert' }, problem) : null,
+      h('p', { id: 'news-hint', class: 'hint' }, t('news.hint'), ' ',
+        h('a', { href: url('privacidade.html') }, t('news.privacy')))));
 }
