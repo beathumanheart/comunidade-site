@@ -211,9 +211,6 @@ const T = {
   'footer.more': { pt: 'Saber mais', en: 'More', es: 'Saber más' },
   'footer.privacy': { pt: 'Privacidade e imagens', en: 'Privacy and images', es: 'Privacidad e imágenes' },
   'footer.members': { pt: 'Área de membros', en: "Members' area", es: 'Área de miembros' },
-  'footer.legal': { pt: 'Entidades jurídicas', en: 'Legal entities', es: 'Entidades jurídicas' },
-  'footer.coop': { pt: 'Descalças – Cooperativa Integral (cooperativa)', en: 'Descalças – Cooperativa Integral (cooperative)', es: 'Descalças – Cooperativa Integral (cooperativa)' },
-  'footer.assoc': { pt: 'Planeta Alecrim (associação)', en: 'Planeta Alecrim (association)', es: 'Planeta Alecrim (asociación)' },
   'footer.updated': { pt: 'Última atualização', en: 'Last updated', es: 'Última actualización' },
 
   'privacy.title': { pt: 'Privacidade e imagens', en: 'Privacy and images', es: 'Privacidad e imágenes' },
