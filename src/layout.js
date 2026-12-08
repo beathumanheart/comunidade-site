@@ -72,11 +72,7 @@ function footer() {
         h('a', { href: url('agenda.html') }, tr('nav.agenda')),
         h('a', { href: url('envolve-te.html') }, tr('nav.involve')),
         h('a', { href: url('privacidade.html') }, tr('footer.privacy')),
-        h('a', { href: url('entrar.html') }, tr('footer.members'))),
-      h('div', {},
-        tr('footer.legal', { class: 'footer-head' }, 'div'),
-        tr('footer.coop', {}, 'div'),
-        tr('footer.assoc', {}, 'div'))),
+        h('a', { href: url('entrar.html') }, tr('footer.members')))),
     h('div', { class: 'wrap footer-rule' },
       tr('brand.sub', { class: 'footer-sub' }),
       updated));
