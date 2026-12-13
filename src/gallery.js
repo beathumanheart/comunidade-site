@@ -29,6 +29,7 @@ export const GALLERIES = {
     A('Círculo de troncos sob as árvores', 'A circle of logs under the trees', 'Círculo de troncos bajo los árboles'),
     A('A cúpula geodésica entre as árvores', 'The geodesic dome among the trees', 'La cúpula geodésica entre los árboles'),
     A('Bancos e cabides de madeira à entrada da cabana', 'Wooden benches and coat hooks at the cabin entrance', 'Bancos y percheros de madera a la entrada de la cabaña'),
+    A('Estação de Marvão-Beira', 'Marvão-Beira railway station', 'Estación de Marvão-Beira'),
   ],
   marvao: [
     A('Albufeira perto de Marvão', 'Reservoir near Marvão', 'Embalse cerca de Marvão'),
